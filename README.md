@@ -17,6 +17,10 @@ dans le développement de votre projet :
 
 - [Lancement du projet](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP03)
 
+
+## Chef de projet
+
+Léo Monsterleet
 ## Diagramme de classes
 
 ```plantuml
