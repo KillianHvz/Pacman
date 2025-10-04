@@ -197,9 +197,12 @@ public final class PacmanGame {
 
         // On crée ensuite les fantômes sur la carte.
         for (int i = 0; i < nbGhosts; i++) {
-            // TODO Créez un fantôme en utilisant votre implémentation.
-            IAnimated ghost = null;
-            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
+            fr.univartois.butinfo.r304.pacman.model.animated.Fantomes.Couleurs couleur =
+                fr.univartois.butinfo.r304.pacman.model.animated.Fantomes.Couleurs.values()[RANDOM.nextInt(
+                    fr.univartois.butinfo.r304.pacman.model.animated.Fantomes.Couleurs.values().length)];
+            Sprite sprite = spriteStore.getSprite("ghosts/" + couleur.name().toLowerCase());
+            fr.univartois.butinfo.r304.pacman.model.animated.Fantomes ghost =
+                new fr.univartois.butinfo.r304.pacman.model.animated.Fantomes(this, 0, 0, sprite, couleur);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
         }
