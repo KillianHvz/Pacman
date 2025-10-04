@@ -1,4 +1,5 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
+import java.util.concurrent.ThreadLocalRandom;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
@@ -18,6 +19,7 @@ public class Fantomes extends AbstractAnimated {
 	public Fantomes(PacmanGame game, double xPosition, double yPosition, Sprite sprite, Couleurs couleur) {
         super(game, xPosition, yPosition, sprite);
         this.couleur = couleur;
+        chooseRandomDirection();
     }
 	
 	public Couleurs getCouleur() {
@@ -28,7 +30,38 @@ public class Fantomes extends AbstractAnimated {
 		this.couleur = couleur;
 	}
 
+	public void setChangeDelay(long changerDelai) {
+        if (changerDelai < 0) {
+            throw new IllegalArgumentException("changeDelay must be >= 0");
+        }
+        this.changerDelai = changerDelai;
+    }
 
+	public void setBaseSpeed(double vitesseBase) {
+        this.vitesseBase = vitesseBase;
+    }
+
+	private void chooseRandomDirection() {
+		ThreadLocalRandom rnd = ThreadLocalRandom.current();
+
+		// Réinitialise les vitesses à 0
+		horizontalSpeed = 0;
+		verticalSpeed = 0;
+
+		// Tire au sort : 0 -> horizontal, 1 -> vertical
+		int axis = rnd.nextInt(2);
+
+		// Tire au sort : 1 → positif, -1 → négatif
+		int sign = rnd.nextBoolean() ? 1 : -1;
+
+		// Applique la direction sur l'axe choisi
+		double speed = vitesseBase * sign;
+
+		switch (axis) {
+			case 0 -> horizontalSpeed = speed;
+			case 1 -> verticalSpeed = speed;
+        }
+    }
 
 	@Override
 	public void onCollisionWith(IAnimated other) {
