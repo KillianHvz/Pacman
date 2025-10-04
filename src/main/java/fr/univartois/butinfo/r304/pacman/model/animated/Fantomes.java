@@ -7,7 +7,7 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public class Fantomes extends AbstractAnimated {
 	
-	private enum Couleurs{
+	public enum Couleurs{
 		ROUGE,ROSE,BLEU,ORANGE;
 	}
 	
@@ -65,7 +65,18 @@ public class Fantomes extends AbstractAnimated {
 
 	@Override
 	public void onCollisionWith(IAnimated other) {
-		// TODO Auto-generated method stub
+		// Change de direction aléatoirement lors d'une collision avec un mur ou pacman
 		
+    }
+
+	@Override
+    public boolean onStep(long duree) {
+        boolean moved = super.onStep(duree);
+        dernierChangement += duree;
+        if (dernierChangement >= changerDelai) {
+            chooseRandomDirection();
+            dernierChangement = 0L;
+        }
+        return moved;
     }
 }
