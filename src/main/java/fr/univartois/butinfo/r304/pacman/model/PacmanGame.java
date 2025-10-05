@@ -171,7 +171,7 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-<<<<<<< HEAD
+    	<<<<<<< HEAD
         int cellSize = spriteStore.getSpriteSize(); 
         int cellsWidth = width / cellSize;
         int cellsHeight = height / cellSize;
