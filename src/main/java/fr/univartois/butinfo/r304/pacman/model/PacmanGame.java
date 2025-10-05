@@ -172,6 +172,7 @@ public final class PacmanGame {
     private GameMap createMap() {
         // TODO Utilisez le générateur de cartes que vous avez écrit pour créer une carte.
           // Get the size of a cell in pixels
+    	// null has been taken away
         int cellSize = spriteStore.getSpriteSize();
 
         // Convert width and height from pixels to number of cells
