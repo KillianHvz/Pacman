@@ -17,6 +17,7 @@
 package fr.univartois.butinfo.r304.pacman.model;
 
 import java.util.List;
+
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -170,8 +171,14 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-        // TODO Utilisez le générateur de cartes que vous avez écrit pour créer une carte.
-        return null;
+        int cellSize = spriteStore.getSpriteSize(); 
+        int cellsWidth = width / cellSize;
+        int cellsHeight = height / cellSize;
+
+        MapGenerator generator = new MapGenerator(spriteStore); // pass spriteStore if needed
+        GameMap map = generator.generateMap(cellsHeight, cellsWidth);
+
+        return map;
     }
     
 
