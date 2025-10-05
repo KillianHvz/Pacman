@@ -4,6 +4,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.butinfo.r304.pacman.model.map.Wall;
 
 public class Fantomes extends AbstractAnimated {
 	
@@ -17,10 +18,10 @@ public class Fantomes extends AbstractAnimated {
 	private double vitesseBase = 100.0;
 	
 	public Fantomes(PacmanGame game, double xPosition, double yPosition, Sprite sprite, Couleurs couleur) {
-        super(game, xPosition, yPosition, sprite);
-        this.couleur = couleur;
-        chooseRandomDirection();
-    }
+		super(game, xPosition, yPosition, sprite);
+		this.couleur = couleur;
+		chooseRandomDirection();
+	}
 	
 	public Couleurs getCouleur() {
 		return couleur;
@@ -65,9 +66,7 @@ public class Fantomes extends AbstractAnimated {
 
 	@Override
 	public void onCollisionWith(IAnimated other) {
-		// Change de direction aléatoirement lors d'une collision avec un mur ou pacman
-		
-    }
+	}
 
 	@Override
     public boolean onStep(long duree) {

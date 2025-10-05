@@ -24,6 +24,7 @@ import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import javafx.animation.AnimationTimer;
 
 /**
@@ -69,7 +70,7 @@ public final class PacmanGame {
      * Le personnage du joueur.
      */
     // TODO Adaptez le type de cet attribut pour correspondre à votre implémentation.
-    private IAnimated player;
+    private Pacman player;
 
     /**
      * Le nombre de fantômes initialement dans le jeu.
@@ -172,6 +173,7 @@ public final class PacmanGame {
         // TODO Utilisez le générateur de cartes que vous avez écrit pour créer une carte.
         return null;
     }
+    
 
     /**
      * Démarre la partie de Pac-Man.
@@ -191,18 +193,16 @@ public final class PacmanGame {
         clearAnimated();
 
         // TODO On crée le joueur sur la carte.
-        player = null;
+        Sprite pacmanSprite = spriteStore.getSprite("pacman");
+        player = new Pacman(this, 0, 0, pacmanSprite, 3);
         animatedObjects.add(player);
         spawnAnimated(player);
 
         // On crée ensuite les fantômes sur la carte.
         for (int i = 0; i < nbGhosts; i++) {
-            fr.univartois.butinfo.r304.pacman.model.animated.Fantomes.Couleurs couleur =
-                fr.univartois.butinfo.r304.pacman.model.animated.Fantomes.Couleurs.values()[RANDOM.nextInt(
-                    fr.univartois.butinfo.r304.pacman.model.animated.Fantomes.Couleurs.values().length)];
-            Sprite sprite = spriteStore.getSprite("ghosts/" + couleur.name().toLowerCase());
-            fr.univartois.butinfo.r304.pacman.model.animated.Fantomes ghost =
-                new fr.univartois.butinfo.r304.pacman.model.animated.Fantomes(this, 0, 0, sprite, couleur);
+            // TODO Créez un fantôme en utilisant votre implémentation.
+            IAnimated ghost = null;
+            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
         }
@@ -213,8 +213,8 @@ public final class PacmanGame {
      */
     private void initStatistics() {
         // TODO Lier les propriétés du joueur avec celles du contrôleur.
-        controller.bindLife(null);
-        controller.bindScore(null);
+        controller.bindLife(player.getLives());
+        controller.bindScore(player.getScore());
     }
 
     /**
