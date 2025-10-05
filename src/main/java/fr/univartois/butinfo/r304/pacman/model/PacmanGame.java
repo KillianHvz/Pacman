@@ -233,18 +233,26 @@ public final class PacmanGame {
                 animatedObjects.add(ghost);
                 spawnAnimated(ghost);
             }
-            // Création des pac-gommes sur toutes les cellules vides
+         // Création des pac-gommes sur toutes les cellules vides
             Sprite gumSprite = spriteStore.getSprite("pac-gommes"); // Assurez-vous que le sprite existe
+
+            // Récupère toutes les cellules vides sur la map
             List<Cell> emptyCells = gameMap.getEmptyCells();
-            nbGums = emptyCells.size(); // Met à jour le nombre de pac-gommes
+
+            // Met à jour le nombre total de pac-gommes
+            nbGums = emptyCells.size(); 
+
+            // Parcourt chaque cellule vide et crée une pac-gomme
             for (Cell cell : emptyCells) {
-                PacGommes gum = new PacGommes(this,
+                PacGommes gum = new PacGommes(
+                    this,
                     cell.getColumn() * spriteStore.getSpriteSize(),
                     cell.getRow() * spriteStore.getSpriteSize(),
                     gumSprite
                 );
-                addAnimated(gum); // Ajoute la pac-gomme à la liste animée
+                addAnimated(gum); // Ajoute la pac-gomme à la liste des objets animés
             }
+
     }
 
     /**
