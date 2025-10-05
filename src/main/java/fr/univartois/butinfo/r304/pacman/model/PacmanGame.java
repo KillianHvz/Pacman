@@ -171,34 +171,26 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-    	<<<<<<< HEAD
-        int cellSize = spriteStore.getSpriteSize(); 
-        int cellsWidth = width / cellSize;
-        int cellsHeight = height / cellSize;
+    	// Get the size of a cell in pixels
+    	int cellSize = spriteStore.getSpriteSize(); 
 
-        MapGenerator generator = new MapGenerator(spriteStore); // pass spriteStore if needed
-        GameMap map = generator.generateMap(cellsHeight, cellsWidth);
-=======
-        // TODO Utilisez le générateur de cartes que vous avez écrit pour créer une carte.
-          // Get the size of a cell in pixels
-    	// null has been taken away
-        int cellSize = spriteStore.getSpriteSize();
+    	// Convert width and height from pixels to number of cells
+    	int cellsWidth = width / cellSize;
+    	int cellsHeight = height / cellSize;
+    	int columns = width / cellSize;
+    	int rows = height / cellSize;
 
-        // Convert width and height from pixels to number of cells
-        int columns = width / cellSize;
-        int rows = height / cellSize;
+    	// Create a MapGenerator instance
+    	MapGenerator generator = new MapGenerator(spriteStore); // keep spriteStore if needed
 
-        // Create a MapGenerator instance
-        MapGenerator generator = new MapGenerator();
+    	// Generate the map
+    	GameMap map = generator.generateMap(cellsHeight, cellsWidth);
+    	GameMap mapAlt = generator.generate(rows, columns); // optional: keep both calls if needed
 
-        // Generate the map
-        GameMap map = generator.generate(rows, columns);
+    	// Optionally store the number of pac-gums for statistics
+    	nbGums = map.getEmptyCells().size();
 
-        // Optionally store the number of pac-gums for statistics
-        nbGums = map.getEmptyCells().size();
->>>>>>> feature/yeleen/create-map
-
-        return map;
+    	return map;
     }
     
 
