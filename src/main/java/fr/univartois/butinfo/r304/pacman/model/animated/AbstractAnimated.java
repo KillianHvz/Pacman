@@ -15,8 +15,6 @@
  */
 
 package fr.univartois.butinfo.r304.pacman.model.animated;
-
-import fr.univartois.butinfo.r304.pacman.model.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacGommes;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;

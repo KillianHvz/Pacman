@@ -1,6 +1,8 @@
 package fr.univartois.butinfo.r304.pacman.model;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 /**
@@ -28,8 +30,7 @@ public class PacGommes extends AbstractAnimated {
     *
     * @author Lebas Enzo
     */
-   @Override
-    public void collideWithPacMan(Pacman pacman){
+   public void collideWithPacMan(Pacman pacman){
         if(!isDestroyed()){
             setDestroyed(true); //Le pac-gomme disparait
             game.pacGumEaten(this); //methode dans la classe PacmanGame, signale au jeu qu'elle a été mangée 
