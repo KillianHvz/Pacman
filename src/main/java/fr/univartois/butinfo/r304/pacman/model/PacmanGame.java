@@ -17,6 +17,7 @@
 package fr.univartois.butinfo.r304.pacman.model;
 
 import java.util.List;
+
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -170,8 +171,16 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-        // TODO Utilisez le générateur de cartes que vous avez écrit pour créer une carte.
-        return null;
+        int cellSize = spriteStore.getSpriteSize(); 
+        int cellsWidth = width / cellSize;
+        int cellsHeight = height / cellSize;
+
+        MapGenerator generator = new MapGenerator(spriteStore);
+        GameMap map = generator.generateMap(cellsHeight, cellsWidth);
+
+        nbGums = map.getEmptyCells().size();
+
+        return map;
     }
     
 
@@ -199,13 +208,33 @@ public final class PacmanGame {
         spawnAnimated(player);
 
         // On crée ensuite les fantômes sur la carte.
-        for (int i = 0; i < nbGhosts; i++) {
-            // TODO Créez un fantôme en utilisant votre implémentation.
-            IAnimated ghost = null;
-            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
-            animatedObjects.add(ghost);
-            spawnAnimated(ghost);
-        }
+        Sprite ghostSprite = spriteStore.getSprite("fantome");
+            for (int i = 0; i < nbGhosts; i++) {
+                Fantomes ghost = new Fantomes(this, 0, 0, ghostSprite);
+                ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
+                animatedObjects.add(ghost);
+                spawnAnimated(ghost);
+            }
+         // Création des pac-gommes sur toutes les cellules vides
+            Sprite gumSprite = spriteStore.getSprite("pac-gommes"); // Assurez-vous que le sprite existe
+
+            // Récupère toutes les cellules vides sur la map
+            List<Cell> emptyCells = gameMap.getEmptyCells();
+
+            // Met à jour le nombre total de pac-gommes
+            nbGums = emptyCells.size(); 
+
+            // Parcourt chaque cellule vide et crée une pac-gomme
+            for (Cell cell : emptyCells) {
+                PacGommes gum = new PacGommes(
+                    this,
+                    cell.getColumn() * spriteStore.getSpriteSize(),
+                    cell.getRow() * spriteStore.getSpriteSize(),
+                    gumSprite
+                );
+                addAnimated(gum); // Ajoute la pac-gomme à la liste des objets animés
+            }
+
     }
 
     /**
