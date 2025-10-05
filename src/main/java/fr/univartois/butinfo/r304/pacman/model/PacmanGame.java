@@ -171,17 +171,14 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-        // Get the size of a cell in pixels
         int cellSize = spriteStore.getSpriteSize(); 
-        // Convert width and height from pixels to number of cells
         int cellsWidth = width / cellSize;
         int cellsHeight = height / cellSize;
 
-        // Create a MapGenerator instance
-        MapGenerator generator = new MapGenerator(spriteStore); // pass spriteStore if needed
-
-        // Generate the map
+        MapGenerator generator = new MapGenerator(spriteStore);
         GameMap map = generator.generateMap(cellsHeight, cellsWidth);
+
+        nbGums = map.getEmptyCells().size();
 
         return map;
     }
