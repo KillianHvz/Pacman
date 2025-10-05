@@ -171,12 +171,32 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
+<<<<<<< HEAD
         int cellSize = spriteStore.getSpriteSize(); 
         int cellsWidth = width / cellSize;
         int cellsHeight = height / cellSize;
 
         MapGenerator generator = new MapGenerator(spriteStore); // pass spriteStore if needed
         GameMap map = generator.generateMap(cellsHeight, cellsWidth);
+=======
+        // TODO Utilisez le générateur de cartes que vous avez écrit pour créer une carte.
+          // Get the size of a cell in pixels
+    	// null has been taken away
+        int cellSize = spriteStore.getSpriteSize();
+
+        // Convert width and height from pixels to number of cells
+        int columns = width / cellSize;
+        int rows = height / cellSize;
+
+        // Create a MapGenerator instance
+        MapGenerator generator = new MapGenerator();
+
+        // Generate the map
+        GameMap map = generator.generate(rows, columns);
+
+        // Optionally store the number of pac-gums for statistics
+        nbGums = map.getEmptyCells().size();
+>>>>>>> feature/yeleen/create-map
 
         return map;
     }
@@ -212,6 +232,18 @@ public final class PacmanGame {
                 ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
                 animatedObjects.add(ghost);
                 spawnAnimated(ghost);
+            }
+            // Création des pac-gommes sur toutes les cellules vides
+            Sprite gumSprite = spriteStore.getSprite("pac-gommes"); // Assurez-vous que le sprite existe
+            List<Cell> emptyCells = gameMap.getEmptyCells();
+            nbGums = emptyCells.size(); // Met à jour le nombre de pac-gommes
+            for (Cell cell : emptyCells) {
+                PacGommes gum = new PacGommes(this,
+                    cell.getColumn() * spriteStore.getSpriteSize(),
+                    cell.getRow() * spriteStore.getSpriteSize(),
+                    gumSprite
+                );
+                addAnimated(gum); // Ajoute la pac-gomme à la liste animée
             }
     }
 
