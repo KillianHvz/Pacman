@@ -323,14 +323,14 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------- | --------------------------------------------- |
-| Gestion des collisions spécifiques         |      x      |                                               |
-| Représentation des pac-gommes              |      x      |                                               |
-| Représentation de Pac-Man                  |      x      |                                               |
-| Intégration de Pac-Man dans la partie      |      x      |                                               |
-| Représentation des fantômes                |      x      |                                               |
-| Intégration des fantômes dans la partie    |      x      |                                               |
-| Création de la carte du jeu                |      x      |                                               |
-| Ajout des pac-gommes sur la carte          |      x      |                                               |
+| Gestion des collisions spécifiques         |      x      |     Enzo                                          |
+| Représentation des pac-gommes              |      x      |     Enzo                                          |
+| Représentation de Pac-Man                  |      x      |     Killian                                          |
+| Intégration de Pac-Man dans la partie      |      x      |     Killian                                          |
+| Représentation des fantômes                |      x      |     Léo                                          |
+| Intégration des fantômes dans la partie    |      x      |     Léo                                          |
+| Création de la carte du jeu                |      x      |     Yeleen                                          |
+| Ajout des pac-gommes sur la carte          |      x      |     Yeleen                                          |
 
 ### Jalon n°2 - TP n°4
 
