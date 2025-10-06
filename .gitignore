@@ -14,7 +14,7 @@ bin
 .factorypath
 .project
 .settings
-
+.metadata
 # Fichiers d'IntelliJ
 .idea
 *.iml

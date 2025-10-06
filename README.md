@@ -19,6 +19,9 @@ dans le développement de votre projet :
 - [Des patrons de conception dans *Pac-Man* (1)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP04)
 - [Des patrons de conception dans *Pac-Man* (2)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP05)
 
+## Chef de projet
+
+Léo Monsterleet
 
 ## Diagramme de classes
 
