@@ -1,4 +1,5 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
+import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
@@ -69,13 +70,28 @@ public class Fantomes extends AbstractAnimated {
 	}
 
 	@Override
-    public boolean onStep(long duree) {
-        boolean moved = super.onStep(duree);
-        dernierChangement += duree;
-        if (dernierChangement >= changerDelai) {
-            chooseRandomDirection();
-            dernierChangement = 0L;
-        }
-        return moved;
-    }
+	public boolean onStep(long duree) {
+	    boolean moved = super.onStep(duree);
+	    dernierChangement += duree;
+
+	    if (dernierChangement >= changerDelai) {
+	        Random random = new Random();
+
+	        int speed = random.nextInt(201) - 100; // Vitesse entre -100 et 100
+	        if (random.nextBoolean()) {
+	            // Mouvement horizontal uniquement
+	            horizontalSpeed = speed;
+	            verticalSpeed = 0;
+	        } else {
+	            // Mouvement vertical uniquement
+	            verticalSpeed = speed;
+	            horizontalSpeed = 0;
+	        }
+
+	        dernierChangement = 0L;
+	    }
+
+	    return moved;
+	}
+
 }
