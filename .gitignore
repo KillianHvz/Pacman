@@ -12,7 +12,7 @@ bin
 .classpath
 .project
 .settings
-
+.metadata
 # Fichiers d'IntelliJ
 .idea
 *.iml
