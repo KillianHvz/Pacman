@@ -16,7 +16,9 @@
 
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
+import fr.univartois.butinfo.r304.pacman.model.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.PacGommes;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.BooleanProperty;
@@ -470,5 +472,31 @@ public abstract class AbstractAnimated implements IAnimated {
         // L'objet donné n'est pas d'une classe compatible.
         return false;
     }
-
+    /*
+     * (non-Javadoc)
+     *
+     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#collideWithPacMan()
+     */
+    @Override
+    public void collideWithPacman(Pacman pacman) {
+        
+    }
+    /*
+     * (non-Javadoc)
+     *
+     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#collideWithFantomes()
+     */
+    @Override
+    public void collideWithFantomes(Fantomes fantomes) {
+        
+    }
+    /*
+     * (non-Javadoc)
+     *
+     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#collideWithPacGommes()
+     */
+    @Override
+    public void collideWithPacGommes(PacGommes pacgommes) {
+        
+    }
 }
