@@ -23,8 +23,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import javafx.animation.AnimationTimer;
 
@@ -175,7 +177,7 @@ public final class PacmanGame {
         int cellsWidth = width / cellSize;
         int cellsHeight = height / cellSize;
 
-        MapGenerator generator = new MapGenerator(spriteStore);
+        MapGenerator generator = new MapGenerator();
         GameMap map = generator.generateMap(cellsHeight, cellsWidth);
 
         nbGums = map.getEmptyCells().size();
@@ -210,7 +212,7 @@ public final class PacmanGame {
         // On crée ensuite les fantômes sur la carte.
         Sprite ghostSprite = spriteStore.getSprite("fantome");
             for (int i = 0; i < nbGhosts; i++) {
-                Fantomes ghost = new Fantomes(this, 0, 0, ghostSprite);
+                Fantomes ghost = new Fantomes(this, 0, 0, ghostSprite, null);
                 ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
                 animatedObjects.add(ghost);
                 spawnAnimated(ghost);
