@@ -323,14 +323,14 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------- | --------------------------------------------- |
-| Gestion des collisions spécifiques         |            |                                               |
-| Représentation des pac-gommes              |            |                                               |
-| Représentation de Pac-Man                  |            |                                               |
-| Intégration de Pac-Man dans la partie      |            |                                               |
-| Représentation des fantômes                |            |                                               |
-| Intégration des fantômes dans la partie    |            |                                               |
-| Création de la carte du jeu                |            |                                               |
-| Ajout des pac-gommes sur la carte          |            |                                               |
+| Gestion des collisions spécifiques         |      x      |                                               |
+| Représentation des pac-gommes              |      x      |                                               |
+| Représentation de Pac-Man                  |      x      |                                               |
+| Intégration de Pac-Man dans la partie      |      x      |                                               |
+| Représentation des fantômes                |      x      |                                               |
+| Intégration des fantômes dans la partie    |      x      |                                               |
+| Création de la carte du jeu                |      x      |                                               |
+| Ajout des pac-gommes sur la carte          |      x      |                                               |
 
 ### Jalon n°2 - TP n°4
 
