@@ -71,7 +71,7 @@ public final class Cell {
      * Crée une nouvelle instance de Cell.
      *
      * @param sprite La représentation du contenu initial de la cellule.
-     */
+     */ 
     public Cell(Sprite sprite) {
         this.spriteProperty.set(sprite);
         this.imageProperty.bind(sprite.imageProperty());
