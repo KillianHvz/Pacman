@@ -16,6 +16,7 @@
 
 package fr.univartois.butinfo.r304.pacman.model;
 
+import javafx.scene.image.Image;
 import java.util.List;
 
 import java.util.Random;
@@ -29,6 +30,7 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import javafx.animation.AnimationTimer;
+import javafx.beans.binding.Bindings;
 
 /**
  * La classe {@link PacmanGame} gère une partie du jeu Pac-Man.
@@ -217,24 +219,30 @@ public final class PacmanGame {
                 animatedObjects.add(ghost);
                 spawnAnimated(ghost);
             }
-         // Création des pac-gommes sur toutes les cellules vides
-            Sprite gumSprite = spriteStore.getSprite("pac-gommes"); // Assurez-vous que le sprite existe
+          //création du sprite pour le pacgum
+            Sprite pacgum = new Sprite(
+                    Bindings.createObjectBinding(() ->
+                            new Image(getClass().getResource(
+                                    "/fr/univartois/butinfo/r304/pacman/sprites/pacgum.png").toExternalForm())
+                    )
+            ){
+                @Override
+                public void destroy() { }
+            };
 
-            // Récupère toutes les cellules vides sur la map
+            // ajout des PACGUM
             List<Cell> emptyCells = gameMap.getEmptyCells();
+            nbGums = emptyCells.size(); // mise à jour du compteur de pacgum
 
-            // Met à jour le nombre total de pac-gommes
-            nbGums = emptyCells.size(); 
+            for (Cell cell : emptyCells) { // Crée un pac-gum pour chaque cellule vide et le positionne
+                IAnimated gum = new PacGommes(this, cell.getColumn(),cell.getRow(),pacgum);
 
-            // Parcourt chaque cellule vide et crée une pac-gomme
-            for (Cell cell : emptyCells) {
-                PacGommes gum = new PacGommes(
-                    this,
-                    cell.getColumn() * spriteStore.getSpriteSize(),
-                    cell.getRow() * spriteStore.getSpriteSize(),
-                    gumSprite
-                );
-                addAnimated(gum); // Ajoute la pac-gomme à la liste des objets animés
+                // Positionne le pacgum dans la cellule correspondante
+                gum.setX(cell.getColumn() * spriteStore.getSpriteSize());
+                gum.setY(cell.getRow() * spriteStore.getSpriteSize());
+
+                // Ajoute le pacgum dans le jeu
+                addAnimated(gum);
             }
 
     }
