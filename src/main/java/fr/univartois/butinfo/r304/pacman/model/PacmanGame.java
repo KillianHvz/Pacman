@@ -38,16 +38,16 @@ public final class PacmanGame {
        gameMap = createMap();
        controller.prepare(gameMap);
    }
-   private GameMap createMap() {
+   private GameMap createMap() { // Génère la grille du labyrinthe en se basant sur les cellules calculé selon la taille de l'écran
        int cellSize = spriteStore.getSpriteSize();
        int cellsWidth = width / cellSize;
        int cellsHeight = height / cellSize;
        MapGenerator generator = new MapGenerator(spriteStore);
        GameMap map = generator.generateMap(cellsHeight, cellsWidth);
-       nbGums = map.getEmptyCells().size();
+       nbGums = map.getEmptyCells().size(); // stock le nombre total de pac-gommes
        return map;
    }
-   public void start() {
+   public void start() { // Demarre une partie , prépare la carte , crée les objets animés
        prepare();
        createAnimated();
        initStatistics();
@@ -56,12 +56,14 @@ public final class PacmanGame {
    private void createAnimated() {
        clearAnimated();
        // Player
-       Sprite pacmanSprite = spriteStore.getSprite("pacman");
-       player = new Pacman(this, 0, 0, pacmanSprite, 3);
-       animatedObjects.add(player);
-       spawnAnimated(player);
+       Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open");//Génère l'image (sprite) du pacman
+       player = new Pacman(this, 0, 0, pacmanSprite, 3); //Le pacman possède 3 points de vies
+       animatedObjects.add(player); //ajoute le pacman à la liste des objets animés
+       spawnAnimated(player); // fait apparaître le joueur sur la carte
        // Ghosts
-       Sprite ghostSprite = spriteStore.getSprite("fantome");
+       String[] color = {"orange","blue","red","pink"};
+       String ghostcolor = color[PacmanGame.RANDOM.nextInt(color.length)];
+       Sprite ghostSprite = spriteStore.getSprite("ghosts/" + ghostcolor + "/1");
        for (int i = 0; i < nbGhosts; i++) {
            Fantomes ghost = new Fantomes(this, 0, 0, ghostSprite, null);
            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
@@ -69,7 +71,7 @@ public final class PacmanGame {
            spawnAnimated(ghost);
        }
        // Pac-gommes
-       Sprite gumSprite = spriteStore.getSprite("pac-gommes");
+       Sprite gumSprite = spriteStore.getSprite("pacgum");
        List<Cell> emptyCells = gameMap.getEmptyCells();
        nbGums = emptyCells.size();
        for (Cell cell : emptyCells) {
