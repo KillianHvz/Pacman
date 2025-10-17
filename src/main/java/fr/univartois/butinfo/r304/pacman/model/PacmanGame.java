@@ -68,12 +68,12 @@ public final class PacmanGame {
            Fantomes ghost = new Fantomes(this, 0, 0, ghostSprite, null);
            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
            animatedObjects.add(ghost);
-           spawnAnimated(ghost);
+           spawnAnimated(ghost); // Place le fantôme sur la carte 
        }
        // Pac-gommes
        Sprite gumSprite = spriteStore.getSprite("pacgum");
        List<Cell> emptyCells = gameMap.getEmptyCells();
-       nbGums = emptyCells.size();
+       nbGums = emptyCells.size(); // Total des pac-gommes
        for (Cell cell : emptyCells) {
            PacGommes gum = new PacGommes(
                this,
@@ -81,13 +81,19 @@ public final class PacmanGame {
                cell.getRow() * spriteStore.getSpriteSize(),
                gumSprite
            );
-           addAnimated(gum);
+           addAnimated(gum);// Ajoute les pac-gommes à la carte
        }
    }
+   /**
+    * les statistiques du joueur sont liées à l’interface graphique.
+    */
    private void initStatistics() {
        controller.bindLife(player.getLives());
        controller.bindScore(player.getScore());
    }
+   /**
+    * Place un objet animé à un endroit aléatoire de la carte.
+    */
    private void spawnAnimated(IAnimated animated) {
        List<Cell> spawnableCells = gameMap.getEmptyCells();
        if (!spawnableCells.isEmpty()) {
@@ -97,6 +103,9 @@ public final class PacmanGame {
            addMoving(animated);
        }
    }
+   /**
+    * Déplacement du joueur
+    */
    public void moveUp() { stopMoving(); player.setVerticalSpeed(-DEFAULT_SPEED); }
    public void moveRight() { stopMoving(); player.setHorizontalSpeed(DEFAULT_SPEED); }
    public void moveDown() { stopMoving(); player.setVerticalSpeed(DEFAULT_SPEED); }
@@ -105,6 +114,9 @@ public final class PacmanGame {
        player.setVerticalSpeed(0);
        player.setHorizontalSpeed(0);
    }
+   /**
+    * Renvoie la cellule correspondant aux coordonnées à l'écran.
+    */
    public Cell getCellAt(int x, int y) {
        int row = y / spriteStore.getSpriteSize();
        int column = x / spriteStore.getSpriteSize();
@@ -124,6 +136,9 @@ public final class PacmanGame {
        object.onDespawn();
        object.onDestruction();
    }
+   /**
+    * Supprime tous les objets animés du jeu.
+    */
    private void clearAnimated() {
        for (IAnimated animated : animatedObjects) {
            animated.onDespawn();
@@ -134,9 +149,9 @@ public final class PacmanGame {
    public void pacGumEaten(IAnimated gum) {
        nbGums--;
        removeAnimated(gum);
-       if (nbGums <= 0) gameOver("YOU WIN!");
+       if (nbGums <= 0) gameOver("YOU WIN!"); // Tous les pac-gommes sont mangés
    }
-   public void playerIsDead() { gameOver("YOU HAVE BEEN KILLED!"); }
+   public void playerIsDead() { gameOver("YOU HAVE BEEN KILLED!"); } // Le joueur meurt 
    private void gameOver(String message) {
        animation.stop();
        controller.gameOver(message);
