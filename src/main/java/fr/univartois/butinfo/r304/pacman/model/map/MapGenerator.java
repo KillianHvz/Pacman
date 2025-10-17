@@ -2,12 +2,18 @@ package fr.univartois.butinfo.r304.pacman.model.map;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import java.util.Random;
-public class MapGenerator {
+public class MapGenerator implements ILabyrinthe {
    private final ISpriteStore spriteStore;
    public MapGenerator(ISpriteStore spriteStore) {
        this.spriteStore = spriteStore;
    }
-   public GameMap generateMap(int height, int width) {
+   /*
+ * (non-Javadoc)
+ *
+ * @see fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe#generateMap(int, int)
+ */
+@Override
+public GameMap generateMap(int height, int width) {
        GameMap map = new GameMap(height, width);
        Sprite wallSprite = spriteStore.getSprite("wall");
        Sprite pathSprite = spriteStore.getSprite("path");

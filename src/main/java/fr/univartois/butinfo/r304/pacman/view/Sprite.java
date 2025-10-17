@@ -81,5 +81,40 @@ public abstract class Sprite {
      * Détruit les ressources associées à ce Sprite.
      */
     public abstract void destroy();
+    /**
+     * Redimensionne la largeur de ce sprite.
+     *
+     * @param width La nouvelle largeur (en pixels).
+     */
+    public void setWidth(int width) {
+        Image current = imageProperty.getValue();
+        if (current != null) {
+            Image resized = new Image(current.getUrl(), width, current.getHeight(), true, false);
+            imageProperty = new ObjectBinding<>() {
+                @Override
+                protected Image computeValue() {
+                    return resized;
+                }
+            };
+        }
+    }
+    
+    /**
+     * Redimensionne la hauteur de ce sprite.
+     *
+     * @param height La nouvelle hauteur (en pixels).
+     */
+    public void setHeight(int height) {
+        Image current = imageProperty.getValue();
+        if (current != null) {
+            Image resized = new Image(current.getUrl(), current.getWidth(), height, true, false);
+            imageProperty = new ObjectBinding<>() {
+                @Override
+                protected Image computeValue() {
+                    return resized;
+                }
+            };
+        }
+    }
 
 }
