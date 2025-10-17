@@ -347,6 +347,6 @@ PacmanController o-- "1" PacmanGame
 | Intégrer les stratégies dans PacmanGame via une configuration                     |            | ?         |
 | Modifier PacmanApplication pour choisir la configuration au démarrage            |            | ?         |
 
-#Patrons de conception : 
+# Patrons de conception : 
 Pourquoi Strategy : permet de changer de comportement dynamique (les differents modes de déplacement pour un fantôme)
 sur plusieurs niveaux de labyrinthes
