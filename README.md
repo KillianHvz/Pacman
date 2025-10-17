@@ -336,7 +336,7 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                                                                      | Terminée ? | Auteur(s) |
 |-------------------------------------------------------------------------------------|------------|-----------|
-| Intégrer un patron de conception pour la génération de labyrinthe                  |            | ?         |
+| Intégrer un patron de conception Strategy pour la génération de labyrinthe                  |            | ?         |
 | Ajouter une variante de génération : murs uniquement sur le contour               |            | ?         |
 | Utiliser le patron de conception Decorator pour enrichir la génération            |            | ?         |
 | Implémenter une nouvelle stratégie de génération personnalisée                     |            | ?         |
@@ -347,3 +347,6 @@ PacmanController o-- "1" PacmanGame
 | Intégrer les stratégies dans PacmanGame via une configuration                     |            | ?         |
 | Modifier PacmanApplication pour choisir la configuration au démarrage            |            | ?         |
 
+#Patrons de conception : 
+Pourquoi Strategy : permet de changer de comportement dynamique (les differents modes de déplacement pour un fantôme)
+sur plusieurs niveaux de labyrinthes
