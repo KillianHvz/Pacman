@@ -16,6 +16,8 @@
 
 package fr.univartois.butinfo.r304.pacman.model;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
@@ -94,7 +96,7 @@ public interface IAnimated {
      * @param speed La nouvelle vitesse horizontale de cet objet animé (en pixels/s).
      */
     void setHorizontalSpeed(double speed);
-
+        
     /**
      * Donne la vitesse horizontale de cet objet.
      *
@@ -239,5 +241,26 @@ public interface IAnimated {
      * @return L'objet réel.
      */
     IAnimated self();
+    /**
+     * Donne le cas où l'objet Pacman implémentant cette interface entre en collision avec un
+        objet de ce type.
+     *
+     */
+    void collideWithPacman(Pacman pacman);
+    /**
+     * Donne le cas où l'objet Fantomes implémentant cette interface entre en collision avec un
+        objet de ce type.
+     *
+     */
+    void collideWithFantomes(Fantomes fantomes);
+    /**
+     * Donne le cas où l'objet PacGommes implémentant cette interface entre en collision avec un
+        objet de ce type.
+     *
+     */
+    void collideWithPacGommes(PacGommes pacgommes);
+    
+    
+    
 
 }
