@@ -334,4 +334,15 @@ PacmanController o-- "1" PacmanGame
 
 ### Jalon n°2 - TP n°4
 
-*À venir...*
+| Fonctionnalité| Terminée ? | Auteur(s)                                                                             |
+|--------------------------------------------------------------------------------------------------------------------|
+| Intégrer un patron de conception pour la génération de labyrinthe                |          |   ?                  |
+| Ajouter une variante de génération : murs uniquement sur le contour              |          |   ?                  |
+| Utiliser le patron de conception Decorator pour enrichir la génération           |          |   ?                  |
+| Implémenter une nouvelle stratégie de génération personnalisée                   |          |   ?                  |
+| Intégrer le patron Strategy pour les comportements de déplacement des fantômes   |          |   ?                  |
+| Implémenter la stratégie de déplacement aléatoire                                |          |   ?                  |
+| Implémenter deux nouvelles stratégies de déplacement pour les fantômes           |          |   ?                  |
+| Ajouter une nouvelle stratégie de déplacement avec comportement hybride          |          |   ?                  |
+| Intégrer les stratégies dans PacmanGame via une configuration                    |          |   ?                  |
+| Modifier PacmanApplication pour choisir la configuration au démarrage            |          |   ?                  |
