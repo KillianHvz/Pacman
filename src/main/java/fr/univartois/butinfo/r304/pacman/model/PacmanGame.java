@@ -4,6 +4,7 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe;
 import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
@@ -42,7 +43,7 @@ public final class PacmanGame {
        int cellSize = spriteStore.getSpriteSize();
        int cellsWidth = width / cellSize;
        int cellsHeight = height / cellSize;
-       MapGenerator generator = new MapGenerator(spriteStore);
+       ILabyrinthe generator = new MapGenerator(spriteStore);
        GameMap map = generator.generateMap(cellsHeight, cellsWidth);
        nbGums = map.getEmptyCells().size(); // stock le nombre total de pac-gommes
        return map;
@@ -55,16 +56,21 @@ public final class PacmanGame {
    }
    private void createAnimated() {
        clearAnimated();
+       int cellSize = spriteStore.getSpriteSize();
+
        // Player
        Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open");//Génère l'image (sprite) du pacman
+       pacmanSprite.setWidth((int)(cellSize * 0.8));
+       pacmanSprite.setHeight((int)(cellSize * 0.8));
        player = new Pacman(this, 0, 0, pacmanSprite, 3); //Le pacman possède 3 points de vies
        animatedObjects.add(player); //ajoute le pacman à la liste des objets animés
        spawnAnimated(player); // fait apparaître le joueur sur la carte
        // Ghosts
        String[] color = {"orange","blue","red","pink"};
-       String ghostcolor = color[PacmanGame.RANDOM.nextInt(color.length)];
-       Sprite ghostSprite = spriteStore.getSprite("ghosts/" + ghostcolor + "/1");
        for (int i = 0; i < nbGhosts; i++) {
+           Sprite ghostSprite = spriteStore.getSprite("ghosts/" + color[i % nbGhosts] + "/1"); // fait une couleur différentes pour chaque fantômes
+           ghostSprite.setWidth((int)(cellSize * 0.8));
+           ghostSprite.setHeight((int)(cellSize * 0.8));
            Fantomes ghost = new Fantomes(this, 0, 0, ghostSprite, null);
            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
            animatedObjects.add(ghost);
