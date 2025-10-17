@@ -16,7 +16,7 @@ public class Fantomes extends AbstractAnimated {
 	private Couleurs couleur;
 	private long changerDelai = 2000L;
 	private long dernierChangement = 0L;
-	private double vitesseBase = 100.0;
+	private double vitesseBase = 200.0;
 	
 	public Fantomes(PacmanGame game, double xPosition, double yPosition, Sprite sprite, Couleurs couleur) {
 		super(game, xPosition, yPosition, sprite);
