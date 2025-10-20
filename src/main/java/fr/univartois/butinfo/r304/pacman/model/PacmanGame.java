@@ -25,6 +25,7 @@ public final class PacmanGame {
    private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
    private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
    private IPacmanController controller;
+   private ILabyrinthe mapGenerator;
    public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbGhosts) {
        this.width = gameWidth;
        this.height = gameHeight;
@@ -39,12 +40,17 @@ public final class PacmanGame {
        gameMap = createMap();
        controller.prepare(gameMap);
    }
+   public void setMapGenerator(ILabyrinthe mapgenerator) {
+       this.mapGenerator = mapgenerator;
+   }
    private GameMap createMap() { // Génère la grille du labyrinthe en se basant sur les cellules calculé selon la taille de l'écran
        int cellSize = spriteStore.getSpriteSize();
        int cellsWidth = width / cellSize;
        int cellsHeight = height / cellSize;
-       ILabyrinthe generator = new MapGenerator(spriteStore);
-       GameMap map = generator.generateMap(cellsHeight, cellsWidth);
+       if(mapGenerator == null) {
+           mapGenerator = new MapGenerator(spriteStore);
+       }
+       GameMap map = mapGenerator.generateMap(cellsHeight, cellsWidth);
        nbGums = map.getEmptyCells().size(); // stock le nombre total de pac-gommes
        return map;
    }
