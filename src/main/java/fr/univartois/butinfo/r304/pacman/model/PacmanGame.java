@@ -1,5 +1,6 @@
 package fr.univartois.butinfo.r304.pacman.model;
 import java.util.List;
+
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
@@ -11,6 +12,13 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import javafx.animation.AnimationTimer;
+/**
+ * Classe représentant le jeu Pac-Man.
+ * Elle gère la carte, les personnages, les pac-gommes et l'animation du jeu.
+ * Utilise le patron Strategy pour le générateur de labyrinthe.
+ * 
+ * @version 0.2.0
+ */
 public final class PacmanGame {
    public static final Random RANDOM = new Random();
    public static final int DEFAULT_SPEED = 150;
@@ -26,23 +34,53 @@ public final class PacmanGame {
    private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
    private IPacmanController controller;
    private ILabyrinthe mapGenerator;
+   /**
+    * Constructeur du jeu Pac-Man.
+    * 
+    * @param gameWidth Largeur de la fenêtre de jeu en pixels
+    * @param gameHeight Hauteur de la fenêtre de jeu en pixels
+    * @param spriteStore Magasin de sprites utilisé pour l'affichage
+    * @param nbGhosts Nombre de fantômes dans la partie
+    */
    public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbGhosts) {
        this.width = gameWidth;
        this.height = gameHeight;
        this.spriteStore = spriteStore;
        this.nbGhosts = nbGhosts;
    }
+   /**
+    * Définit le contrôleur du jeu.
+    * 
+    * @param controller Contrôleur Pac-Man
+    */
    public void setController(IPacmanController controller) { this.controller = controller; }
+   /** @return Le magasin de sprites utilisé par le jeu */
    public ISpriteStore getSpriteStore() { return spriteStore; }
+   /** @return Largeur du jeu en pixels */
    public int getWidth() { return width; }
+   /** @return Hauteur du jeu en pixels */
    public int getHeight() { return height; }
+   /**
+    * Prépare la partie en générant la carte et en initialisant le contrôleur.
+    */
    public void prepare() {
        gameMap = createMap();
        controller.prepare(gameMap);
    }
+   /**
+    * Définit le générateur de labyrinthe à utiliser pour la génération de la carte.
+    * 
+    * @param mapGenerator Générateur de labyrinthe implémentant ILabyrinthe
+    */
    public void setMapGenerator(ILabyrinthe mapgenerator) {
        this.mapGenerator = mapgenerator;
    }
+   /**
+    * Génère la carte du jeu en fonction de la taille de la fenêtre et du générateur choisi.
+    * Si aucun générateur n'est défini, utilise MapGenerator par défaut.
+    * 
+    * @return La carte générée
+    */
    private GameMap createMap() { // Génère la grille du labyrinthe en se basant sur les cellules calculé selon la taille de l'écran
        int cellSize = spriteStore.getSpriteSize();
        int cellsWidth = width / cellSize;
@@ -54,12 +92,16 @@ public final class PacmanGame {
        nbGums = map.getEmptyCells().size(); // stock le nombre total de pac-gommes
        return map;
    }
-   public void start() { // Demarre une partie , prépare la carte , crée les objets animés
+   
+   public void start() { // Start a game, prepare the map, create animated objects
        prepare();
        createAnimated();
        initStatistics();
        animation.start();
    }
+   /**
+    * Crée et place tous les objets animés : Pac-Man, fantômes et pac-gommes.
+    */
    private void createAnimated() {
        clearAnimated();
        int cellSize = spriteStore.getSpriteSize();
