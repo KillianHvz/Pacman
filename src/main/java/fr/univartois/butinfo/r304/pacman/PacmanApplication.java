@@ -20,6 +20,8 @@ import java.io.IOException;
 
 import fr.univartois.butinfo.r304.pacman.controller.PacmanController;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
+import fr.univartois.butinfo.r304.pacman.model.map.SimpleBorderMapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -69,6 +71,11 @@ public final class PacmanApplication extends Application {
                 GAME_WIDTH, GAME_HEIGHT, new SpriteStore(), NB_GHOSTS);
         controller.setGame(game);
         game.setController(controller);
+        game.setMapGenerator(new MapGenerator(game.getSpriteStore()));
+        //game.setMapGenerator(new SimpleBorderMapGenerator(game.getSpriteStore())); 
+        // cette ligne sert à tester la map avec juste les murs
+        // sur le contour de la map
+
         game.prepare();
 
         // On peut maintenant afficher la scène et la fenêtre.
