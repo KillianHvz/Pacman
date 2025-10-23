@@ -49,15 +49,35 @@ public class Pacman extends AbstractAnimated {
    
     public void collidedWith(IAnimated other) {
         if (other instanceof PacGommes) {
-            score.set(score.get() + 10);
-            game.pacGumEaten(other);
-        }
+            if (isOnSameTile(other)) {
+                score.set(score.get() + 10);
+                game.pacGumEaten(other);
+            }
+        } 
         else if (other instanceof Fantomes) {
             loseLife();
             if (lives.get() <= 0) {
                 game.playerIsDead();
             }
         }
-    }  
+    }
+
+
+
+
+
+    private boolean isOnSameTile(IAnimated other) {
+        // On récupère la cellule où se trouve Pacman
+        var pacmanCell = game.getCellAt(getX(), getY());
+
+        // Et la cellule où se trouve l'autre objet (ex: Pac-Gomme)
+        var otherCell = game.getCellAt(other.getX(), other.getY());
+
+        // On compare : même ligne ET même colonne → même case
+        return pacmanCell.getRow() == otherCell.getRow()
+            && pacmanCell.getColumn() == otherCell.getColumn();
+    }
+
+  
 }
 
