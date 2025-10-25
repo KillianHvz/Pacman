@@ -1,37 +1,40 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+
 /**
- * Stratégie : le fantôme "poursuit" Pac-Man en changeant parfois de direction
- * pour simuler une recherche active.
- * 
- * (Version simple pour débutants)
- * 
- * @author Yeleen
+ * Stratégie : le fantôme "chasse" Pac-Man en suivant sa direction.
+ *
+ *
+ * @author Killian
  */
 public class ChasingGhostMoveStrategy implements GhostMoveStrategy {
 
     @Override
     public boolean move(Fantomes ghost, long duree) {
-        // Fait avancer le fantôme normalement
         ghost.superStep(duree);
 
-        // Compte le temps depuis le dernier changement
-        ghost.incrementDernierChangement(duree);
+        // Récupère le joueur
+        Pacman player = ghost.getGame().getPlayer();
+        if (player == null) return false;
 
-        // Toutes les 2 secondes environ, le fantôme change légèrement de direction
-        if (ghost.getDernierChangement() > ghost.getChangerDelai()) {
-            double speed = 200.0;
+        double ghostX = ghost.getX();
+        double ghostY = ghost.getY();
+        double playerX = player.getX();
+        double playerY = player.getY();
 
-            // 50% de chance de changer d'axe
-            if (Math.random() < 0.5) {
-                ghost.setHorizontalSpeed(0);
-                ghost.setVerticalSpeed(Math.random() < 0.5 ? speed : -speed);
-            } else {
-                ghost.setVerticalSpeed(0);
-                ghost.setHorizontalSpeed(Math.random() < 0.5 ? speed : -speed);
-            }
+        double dx = playerX - ghostX;
+        double dy = playerY - ghostY;
 
-            ghost.resetDernierChangement();
+        double speed = 150.0;
+
+        // Déplace le fantôme vers Pac-Man
+        if (Math.abs(dx) > Math.abs(dy)) {
+            ghost.setHorizontalSpeed(dx > 0 ? speed : -speed);
+            ghost.setVerticalSpeed(0);
+        } else {
+            ghost.setVerticalSpeed(dy > 0 ? speed : -speed);
+            ghost.setHorizontalSpeed(0);
         }
 
         return true;
