@@ -15,8 +15,7 @@ import javafx.stage.Stage;
 
 /**
  * Lance l'application Pac-Man JavaFX.
- * 
- * @author Yeleen
+ *
  */
 public final class PacmanApplication extends Application {
 
