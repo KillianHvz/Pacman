@@ -5,85 +5,89 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 /**
  * Cette classe crée une carte "classique" pour le jeu Pac-Man.
- * 
+ *
  * La carte contient :
  * - des murs tout autour (bordure)
  * - des murs à l'intérieur (horizontaux et verticaux)
  * - une zone vide au centre pour les fantômes
- * - un tunnel qui relie la gauche et la droite
- * 
+ *
  * Cette classe correspond à la question 11 du TP (variante de labyrinthe).
- * 
+ *
  * @author Yeleen
  */
+
 public class ClassicMapGenerator implements ILabyrinthe {
 
-    /** Sert à récupérer les images (sprites) utilisées pour les murs. */
     private final ISpriteStore spriteStore;
 
-    /**
-     * Crée un nouveau générateur de carte.
-     * 
-     * @param spriteStore Objet qui permet de récupérer les sprites du jeu.
-     */
     public ClassicMapGenerator(ISpriteStore spriteStore) {
         this.spriteStore = spriteStore;
     }
 
-    /**
-     * Génère une carte avec des murs, une zone centrale et un tunnel.
-     * 
-     * @param height Nombre de lignes de la carte.
-     * @param width  Nombre de colonnes de la carte.
-     * @return La carte générée.
-     */
     @Override
     public GameMap generateMap(int height, int width) {
-        GameMap map = new GameMap(height, width);
-        Sprite wallSprite = spriteStore.getSprite("wall");
+        // 1) Base saine : toutes les cellules ont déjà un sprite non-null
+        GameMap map = new MapGenerator(spriteStore).generateMap(height, width);
 
-        // Crée les murs autour du contour
+        Sprite wallSprite = spriteStore.getSprite("wall");
+        // Si jamais "wall" était introuvable dans le spritesheet, on évite une autre NPE
+        if (wallSprite == null) {
+            throw new IllegalStateException("Sprite 'wall' introuvable dans le SpriteStore.");
+        }
+
+        // Définition de la zone centrale et du tunnel pour "exclusions" (on n'y met PAS de mur)
+        int centerRow = height / 2;
+        int centerCol = width / 2;
+        // Zone fantômes : un petit rectangle au centre
+        final int minR = Math.max(1, centerRow - 1);
+        final int maxR = Math.min(height - 2, centerRow + 1);
+        final int minC = Math.max(1, centerCol - 2);
+        final int maxC = Math.min(width - 2, centerCol + 2);
+
+        // Bordure : on pose des murs sauf pour les 2 bouches de tunnel (gauche/droite sur la ligne centerRow)
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 boolean isBorder = (row == 0 || row == height - 1 || col == 0 || col == width - 1);
-                if (isBorder) {
+
+                // On exclut les ouvertures du tunnel (gauche/droite sur la ligne centrale)
+                boolean isTunnelMouth = (row == centerRow) && (col == 0 || col == width - 1);
+
+                if (isBorder && !isTunnelMouth) {
                     map.setAt(row, col, new Cell(new Wall(wallSprite)));
                 }
             }
         }
 
-        // Ajoute des murs horizontaux à l'intérieur
+        // Murs horizontaux internes (avec exclusions : zone centrale + bouches de tunnel)
         for (int row = 2; row < height - 2; row += 4) {
             for (int col = 1; col < width - 1; col++) {
-                if (col % 3 != 0) {
-                    map.setAt(row, col, new Cell(new Wall(wallSprite)));
+
+                // Exclure la zone centrale
+                boolean inCenterZone = (row >= minR && row <= maxR && col >= minC && col <= maxC);
+                // Exclure les bouches du tunnel
+                boolean isTunnelMouth = (row == centerRow) && (col == 0 || col == width - 1);
+
+                if (!inCenterZone && !isTunnelMouth) {
+                    if (col % 3 != 0) {
+                        map.setAt(row, col, new Cell(new Wall(wallSprite)));
+                    }
                 }
             }
         }
 
-        // Ajoute des murs verticaux pour rendre la carte symétrique
+        // Murs verticaux internes (même exclusions)
         for (int col = 3; col < width - 3; col += 4) {
             for (int row = 1; row < height - 1; row++) {
-                if (row % 4 != 0) {
-                    map.setAt(row, col, new Cell(new Wall(wallSprite)));
+                boolean inCenterZone = (row >= minR && row <= maxR && col >= minC && col <= maxC);
+                boolean isTunnelMouth = (row == centerRow) && (col == 0 || col == width - 1);
+
+                if (!inCenterZone && !isTunnelMouth) {
+                    if (row % 4 != 0) {
+                        map.setAt(row, col, new Cell(new Wall(wallSprite)));
+                    }
                 }
             }
         }
-
-        // Crée une zone vide au centre (pour les fantômes)
-        int centerRow = height / 2;
-        int centerCol = width / 2;
-        for (int r = centerRow - 1; r <= centerRow + 1; r++) {
-            for (int c = centerCol - 2; c <= centerCol + 2; c++) {
-                map.setAt(r, c, new Cell(r, c)); // cellule vide
-            }
-        }
-
-        // Ajoute un tunnel reliant la gauche et la droite
-        map.setAt(centerRow, 0, new Cell(centerRow, 0));           // vide à gauche
-        map.setAt(centerRow, width - 1, new Cell(centerRow, width - 1)); // vide à droite
-
         return map;
     }
 }
-
