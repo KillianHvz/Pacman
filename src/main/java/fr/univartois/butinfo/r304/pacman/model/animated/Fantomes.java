@@ -17,6 +17,7 @@ public class Fantomes extends AbstractAnimated {
 	private long changerDelai = 2000L;
 	private long dernierChangement = 0L;
 	private double vitesseBase = 200.0;
+    private GhostMoveStrategy moveStrategy = new RandomGhostMoveStrategy();
 	
 	public Fantomes(PacmanGame game, double xPosition, double yPosition, Sprite sprite, Couleurs couleur) {
 		super(game, xPosition, yPosition, sprite);
@@ -42,6 +43,23 @@ public class Fantomes extends AbstractAnimated {
 	public void setBaseSpeed(double vitesseBase) {
         this.vitesseBase = vitesseBase;
     }
+
+    public void setMoveStrategy(GhostMoveStrategy strategy) {
+        this.moveStrategy = strategy;
+    }
+
+    public GhostMoveStrategy getMoveStrategy() {
+        return moveStrategy;
+    }
+
+    // Methods for strategy access to internal state
+    public void setHorizontalSpeed(double speed) { this.horizontalSpeed = speed; }
+    public void setVerticalSpeed(double speed) { this.verticalSpeed = speed; }
+    public void incrementDernierChangement(long d) { this.dernierChangement += d; }
+    public long getDernierChangement() { return this.dernierChangement; }
+    public long getChangerDelai() { return this.changerDelai; }
+    public void resetDernierChangement() { this.dernierChangement = 0L; }
+    public boolean superStep(long duree) { return super.onStep(duree); }
 
 	private void chooseRandomDirection() {
 		ThreadLocalRandom rnd = ThreadLocalRandom.current();
@@ -71,27 +89,7 @@ public class Fantomes extends AbstractAnimated {
 
 	@Override
 	public boolean onStep(long duree) {
-	    boolean moved = super.onStep(duree);
-	    dernierChangement += duree;
-
-	    if (dernierChangement >= changerDelai) {
-	        Random random = new Random();
-
-	        int speed = random.nextInt(201) - 100; // Vitesse entre -100 et 100
-	        if (random.nextBoolean()) {
-	            // Mouvement horizontal uniquement
-	            horizontalSpeed = speed;
-	            verticalSpeed = 0;
-	        } else {
-	            // Mouvement vertical uniquement
-	            verticalSpeed = speed;
-	            horizontalSpeed = 0;
-	        }
-
-	        dernierChangement = 0L;
-	    }
-
-	    return moved;
-	}
+        return moveStrategy.move(this, duree);
+    }
 
 }
