@@ -16,6 +16,8 @@ Vous pouvez retrouver ci-dessous les liens vers les sujets de TP vous guidant
 dans le développement de votre projet :
 
 - [Lancement du projet](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP03)
+- [Des patrons de conception dans *Pac-Man* (1)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP04)
+- [Des patrons de conception dans *Pac-Man* (2)](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP05)
 
 ## Chef de projet
 
@@ -333,5 +335,30 @@ PacmanController o-- "1" PacmanGame
 | Ajout des pac-gommes sur la carte          |      x      |     Yeleen                                          |
 
 ### Jalon n°2 - TP n°4
+
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
+| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
+| Intégrer un patron de conception pour la génération de labyrinthe      |                        |      x      |     Enzo                                          |
+| Ajouter une variante de génération : mur uniquement sur le contour        |                       |   x         |   Enzo                                            |
+| Utiliser le patron de conception Decorator pour enrichir la génération |                       |      x      |       Yeleen                                        |
+| Implémenter une nouvelle strategy de ggénération personnalisée |                       |     x       |     Yeleen                                         | 
+| Implémenter une nouvelle strategie pour les comportements de déplacement des fantomes |                       |       x     |        Léo                                       |
+| Implémenter la strategie de déplacement aléatoire |                        |     x      |              Léo                                 
+| Modifier la classe Pacman |                       |     x       |                             Killian              |
+
+### Jalon n°3 - TP n°5
+
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
+| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
+| Pac-Man vulnérable                         |                        |            |                                               |
+| Pac-Man invulnérable                       |                        |            |                                               |
+| Fantômes vulnérables                       |                        |            |                                               |
+| Fantômes fuyants                           |                        |            |                                               |
+| Fantômes presque invulnérables             |                        |            |                                               |
+| Fantômes invulnérables                     |                        |            |                                               |
+| Réutilisation des fantômes existants       |                        |            |                                               |
+| Ajout des méga-gommes                      |                        |            |                                               |
+
+### Jalon n°4 - TP n°6
 
 *À venir...*
