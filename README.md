@@ -338,9 +338,13 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Variantes de génération de labyrinthe      |                        |            |                                               |
-| Complétion d'un labyrinthe existant        |                        |            |                                               |
-| Variantes de déplacement pour les fantômes |                        |            |                                               |
+| Intégrer un patron de conception pour la génération de labyrinthe      |                        |      x      |     Enzo                                          |
+| Ajouter une variante de génération : mur uniquement sur le contour        |                       |   x         |   Enzo                                            |
+| Utiliser le patron de conception Decorator pour enrichir la génération |                       |      x      |       Yeleen                                        |
+| Implémenter une nouvelle strategy de ggénération personnalisée |                       |     x       |     Yeleen                                         | 
+| Implémenter une nouvelle strategie pour les comportements de déplacement des fantomes |                       |       x     |        Léo                                       |
+| Implémenter la strategie de déplacement aléatoire |                        |     x      |              Léo                                 
+| Modifier la classe Pacman |                       |     x       |                             Killian              |
 
 ### Jalon n°3 - TP n°5
 
