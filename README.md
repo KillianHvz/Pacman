@@ -344,7 +344,7 @@ PacmanController o-- "1" PacmanGame
 | Implémenter une nouvelle strategy de ggénération personnalisée |                       |     x       |     Yeleen                                         | 
 | Implémenter une nouvelle strategie pour les comportements de déplacement des fantomes |                       |       x     |        Léo                                       |
 | Implémenter la strategie de déplacement aléatoire |                        |     x      |              Léo                                 
-| Modifier la classe Pacman |                       |            |         x                                      |Killian
+| Modifier la classe Pacman |                       |     x       |                             Killian              |
 
 ### Jalon n°3 - TP n°5
 
