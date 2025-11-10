@@ -352,12 +352,12 @@ PacmanController o-- "1" PacmanGame
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
 | Pac-Man vulnérable                         |          State              |            |              Léo                                 |
 | Pac-Man invulnérable                       |            State            |            |              Léo                                 |
-| Fantômes vulnérables                       |            State            |            |              Enzo                                 |
+| Fantômes vulnérables                       |            State            |            |              Killian                                 |
 | Fantômes fuyants                           |            State            |            |               Enzo                                 |
 | Fantômes presque invulnérables             |             State            |            |              Enzo                                  |
 | Fantômes invulnérables                     |             State            |            |              Enzo                                  |
 | Réutilisation des fantômes existants       |                        |            |                                               |
-| Ajout des méga-gommes                      |                        |            |                                               |
+| Ajout des méga-gommes                      |                        |            |                       Yeleen                        |
 
 ### Jalon n°4 - TP n°6
 
