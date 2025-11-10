@@ -354,7 +354,7 @@ PacmanController o-- "1" PacmanGame
 | Pac-Man invulnérable                       |            State            |            |                                               |
 | Fantômes vulnérables                       |            State            |            |                                               |
 | Fantômes fuyants                           |            State            |            |                                               |
-| Fantômes presque invulnérables             |                        |            |                                               |
+| Fantômes presque invulnérables             |             State            |            |                                               |
 | Fantômes invulnérables                     |                        |            |                                               |
 | Réutilisation des fantômes existants       |                        |            |                                               |
 | Ajout des méga-gommes                      |                        |            |                                               |
