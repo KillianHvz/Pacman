@@ -1,36 +1,45 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+
 /**
- * Stratégie : le fantôme "fuit" Pac-Man en changeant souvent de direction.
- * 
- * (Version simple pour débutants)
- * 
- * @author Yeleen
+ * Stratégie : le fantôme "fuit" Pac-Man en s'éloignant de lui sur l'axe dominant.
+ *
+ *
+ * @author Killian
  */
 public class FleeingGhostMoveStrategy implements GhostMoveStrategy {
 
     @Override
     public boolean move(Fantomes ghost, long duree) {
-        // Fait avancer le fantôme normalement
+        // Avance selon sa vitesse actuelle
         ghost.superStep(duree);
 
-        // Compte le temps depuis le dernier changement
-        ghost.incrementDernierChangement(duree);
+        // Récupère la référence au joueur via le jeu
+        Pacman player = ghost.getGame().getPlayer();
+        if (player == null) return false;
 
-        // Le fantôme fuit : il change plus souvent de direction
-        if (ghost.getDernierChangement() > ghost.getChangerDelai() / 2) {
-            double speed = 200.0;
+        // Coordonnées du fantôme et du joueur
+        double ghostX = ghost.getX();
+        double ghostY = ghost.getY();
+        double playerX = player.getX();
+        double playerY = player.getY();
 
-            // Change d'axe aléatoirement
-            if (Math.random() < 0.5) {
-                ghost.setHorizontalSpeed(Math.random() < 0.5 ? -speed : speed);
-                ghost.setVerticalSpeed(0);
-            } else {
-                ghost.setVerticalSpeed(Math.random() < 0.5 ? -speed : speed);
-                ghost.setHorizontalSpeed(0);
-            }
+        // Calcule les différences
+        double dx = playerX - ghostX;
+        double dy = playerY - ghostY;
 
-            ghost.resetDernierChangement();
+        double speed = 150.0;
+
+        // Le fantôme fuit : il se déplace à l'opposé de Pac-Man
+        if (Math.abs(dx) > Math.abs(dy)) {
+            // S'éloigne horizontalement
+            ghost.setHorizontalSpeed(dx > 0 ? -speed : speed);
+            ghost.setVerticalSpeed(0);
+        } else {
+            // S'éloigne verticalement
+            ghost.setVerticalSpeed(dy > 0 ? -speed : speed);
+            ghost.setHorizontalSpeed(0);
         }
 
         return true;

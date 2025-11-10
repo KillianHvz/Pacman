@@ -15,13 +15,12 @@ import javafx.stage.Stage;
 
 /**
  * Lance l'application Pac-Man JavaFX.
- * 
- * @author Yeleen
+ *
  */
 public final class PacmanApplication extends Application {
 
-    private static final int GAME_WIDTH = 1080;
-    private static final int GAME_HEIGHT = 720;
+    private static final int GAME_WIDTH = 800;
+    private static final int GAME_HEIGHT = 500;
     private static final int NB_GHOSTS = 4;
 
     @Override

@@ -533,4 +533,9 @@ public abstract class AbstractAnimated implements IAnimated {
     public void collideWithPacGommes(PacGommes pacgommes) {
         
     }
+
+    public PacmanGame getGame() {
+        return game;
+    }
+
 }

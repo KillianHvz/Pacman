@@ -4,10 +4,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.r304.pacman.model.map.Cell;
-import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
-import fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe;
-import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
+import fr.univartois.butinfo.r304.pacman.model.map.*;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
@@ -73,9 +70,15 @@ public final class PacmanGame {
         int cellSize = spriteStore.getSpriteSize();
         int cellsWidth = width / cellSize;
         int cellsHeight = height / cellSize;
-        if (mapGenerator == null) {
-            mapGenerator = new MapGenerator(spriteStore);
+
+        // Choix aléatoire d’un générateur
+        int choice = RANDOM.nextInt(3); // 0, 1 ou 2
+        switch (choice) {
+            case 0 -> mapGenerator = new MapGenerator(spriteStore); // labyrinthe classique
+            case 1 -> mapGenerator = new SimpleBorderMapGenerator(spriteStore); // bordures seulement
+            case 2 -> mapGenerator = new ClassicMapGenerator(spriteStore); // génération aléatoire
         }
+
         GameMap map = mapGenerator.generateMap(cellsHeight, cellsWidth);
         nbGums = map.getEmptyCells().size();
         return map;
@@ -92,7 +95,7 @@ public final class PacmanGame {
         clearAnimated();
         int cellSize = spriteStore.getSpriteSize();
 
-        // Player
+        // Création du joueur
         Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open");
         pacmanSprite.setWidth((int) (cellSize * 0.8));
         pacmanSprite.setHeight((int) (cellSize * 0.8));
@@ -100,29 +103,53 @@ public final class PacmanGame {
         animatedObjects.add(player);
         spawnAnimated(player);
 
-        // Ghosts (exercise 12)
-        String[] color = {"red", "pink", "blue", "orange"};
+        // Création des fantômes
+        String[] colors = {"orange", "blue", "red", "pink"};
         for (int i = 0; i < nbGhosts; i++) {
-            Sprite ghostSprite = spriteStore.getSprite("ghosts/" + color[i % nbGhosts] + "/1");
+            Sprite ghostSprite = spriteStore.getSprite("ghosts/" + colors[i % nbGhosts] + "/1");
             ghostSprite.setWidth((int) (cellSize * 0.8));
             ghostSprite.setHeight((int) (cellSize * 0.8));
 
-            Fantomes ghost = new Fantomes(this, 0, 0, ghostSprite,
-                    Fantomes.Couleurs.values()[i % Fantomes.Couleurs.values().length]);
+            Fantomes ghost = new Fantomes(
+                    this,
+                    0,
+                    0,
+                    ghostSprite,
+                    Fantomes.Couleurs.values()[i % Fantomes.Couleurs.values().length]
+            );
 
-            if (ghost.getCouleur() == Fantomes.Couleurs.ROUGE) {
-                ghost.setMoveStrategy(new ChasingGhostMoveStrategy());
-            } else if (ghost.getCouleur() == Fantomes.Couleurs.ORANGE) {
-                ghost.setMoveStrategy(new FleeingGhostMoveStrategy());
-            } else {
+            // Comportement selon le type de carte
+            if (mapGenerator instanceof SimpleBorderMapGenerator) {
+                // carte simple : déplacement lent et aléatoire
+                ghost.setBaseSpeed(100.0);
                 ghost.setMoveStrategy(new RandomGhostMoveStrategy());
+            }
+            else if (mapGenerator instanceof ClassicMapGenerator) {
+                // carte très ouverte : fantômes rapides et agressifs
+                ghost.setBaseSpeed(250.0);
+                if (ghost.getCouleur() == Fantomes.Couleurs.ROUGE)
+                    ghost.setMoveStrategy(new ChasingGhostMoveStrategy());
+                else if (ghost.getCouleur() == Fantomes.Couleurs.ORANGE)
+                    ghost.setMoveStrategy(new FleeingGhostMoveStrategy());
+                else
+                    ghost.setMoveStrategy(new RandomGhostMoveStrategy());
+            }
+            else if (mapGenerator instanceof MapGenerator) {
+                // carte classique : équilibre
+                ghost.setBaseSpeed(180.0);
+                if (ghost.getCouleur() == Fantomes.Couleurs.ROUGE)
+                    ghost.setMoveStrategy(new ChasingGhostMoveStrategy());
+                else if (ghost.getCouleur() == Fantomes.Couleurs.ORANGE)
+                    ghost.setMoveStrategy(new FleeingGhostMoveStrategy());
+                else
+                    ghost.setMoveStrategy(new RandomGhostMoveStrategy());
             }
 
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
         }
 
-        // Pac-Gommes
+        // Pac-gommes
         Sprite gumSprite = spriteStore.getSprite("pacgum");
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size();
@@ -131,10 +158,12 @@ public final class PacmanGame {
                     this,
                     cell.getColumn() * spriteStore.getSpriteSize(),
                     cell.getRow() * spriteStore.getSpriteSize(),
-                    gumSprite);
+                    gumSprite
+            );
             addAnimated(gum);
         }
     }
+
 
     private void initStatistics() {
         controller.bindLife(player.getLives());
@@ -228,5 +257,10 @@ public final class PacmanGame {
         animation.stop();
         controller.gameOver(message);
     }
+
+    public Pacman getPlayer() {
+        return player;
+    }
+
 }
 

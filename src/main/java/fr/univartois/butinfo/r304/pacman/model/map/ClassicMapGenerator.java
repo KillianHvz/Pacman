@@ -5,85 +5,90 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 /**
  * Cette classe crée une carte "classique" pour le jeu Pac-Man.
- * 
+ *
  * La carte contient :
  * - des murs tout autour (bordure)
  * - des murs à l'intérieur (horizontaux et verticaux)
  * - une zone vide au centre pour les fantômes
- * - un tunnel qui relie la gauche et la droite
- * 
+ *
  * Cette classe correspond à la question 11 du TP (variante de labyrinthe).
- * 
+ *
  * @author Yeleen
  */
+
 public class ClassicMapGenerator implements ILabyrinthe {
 
-    /** Sert à récupérer les images (sprites) utilisées pour les murs. */
     private final ISpriteStore spriteStore;
 
-    /**
-     * Crée un nouveau générateur de carte.
-     * 
-     * @param spriteStore Objet qui permet de récupérer les sprites du jeu.
-     */
     public ClassicMapGenerator(ISpriteStore spriteStore) {
         this.spriteStore = spriteStore;
     }
 
-    /**
-     * Génère une carte avec des murs, une zone centrale et un tunnel.
-     * 
-     * @param height Nombre de lignes de la carte.
-     * @param width  Nombre de colonnes de la carte.
-     * @return La carte générée.
-     */
     @Override
     public GameMap generateMap(int height, int width) {
-        GameMap map = new GameMap(height, width);
-        Sprite wallSprite = spriteStore.getSprite("wall");
+        Sprite wall = spriteStore.getSprite("wall");
+        Sprite floor = spriteStore.getSprite("path"); 
 
-        // Crée les murs autour du contour
-        for (int row = 0; row < height; row++) {
-            for (int col = 0; col < width; col++) {
-                boolean isBorder = (row == 0 || row == height - 1 || col == 0 || col == width - 1);
-                if (isBorder) {
-                    map.setAt(row, col, new Cell(new Wall(wallSprite)));
+        // Dimensions fixes pour s'adapter à 800x500
+        int mapHeight = 15;
+        int mapWidth = 19;
+
+        GameMap map = new GameMap(mapHeight, mapWidth);
+
+        int centerRow = mapHeight / 2;
+        int centerCol = mapWidth / 2;
+
+        for (int r = 0; r < mapHeight; r++) {
+            for (int c = 0; c < mapWidth; c++) {
+                map.setAt(r, c, new Cell(floor));
+            }
+        }
+
+        for (int r = 0; r < mapHeight; r++) {
+            for (int c = 0; c < mapWidth; c++) {
+                boolean isTunnel = (r == centerRow && (c == 0 || c == mapWidth - 1));
+                if ((r == 0 || r == mapHeight - 1 || c == 0 || c == mapWidth - 1) && !isTunnel) {
+                    map.setAt(r, c, new Cell(new Wall(wall)));
                 }
             }
         }
 
-        // Ajoute des murs horizontaux à l'intérieur
-        for (int row = 2; row < height - 2; row += 4) {
-            for (int col = 1; col < width - 1; col++) {
-                if (col % 3 != 0) {
-                    map.setAt(row, col, new Cell(new Wall(wallSprite)));
-                }
-            }
+
+        for (int c = 2; c < mapWidth - 2; c++) {
+            if (c != centerCol) map.setAt(2, c, new Cell(new Wall(wall)));
         }
 
-        // Ajoute des murs verticaux pour rendre la carte symétrique
-        for (int col = 3; col < width - 3; col += 4) {
-            for (int row = 1; row < height - 1; row++) {
-                if (row % 4 != 0) {
-                    map.setAt(row, col, new Cell(new Wall(wallSprite)));
-                }
-            }
+        // Ligne horizontale basse
+        for (int c = 2; c < mapWidth - 2; c++) {
+            if (c != centerCol) map.setAt(mapHeight - 3, c, new Cell(new Wall(wall)));
         }
 
-        // Crée une zone vide au centre (pour les fantômes)
-        int centerRow = height / 2;
-        int centerCol = width / 2;
+        // Barres verticales internes
+        for (int r = 4; r < mapHeight - 4; r++) {
+            map.setAt(r, 3, new Cell(new Wall(wall)));
+            map.setAt(r, mapWidth - 4, new Cell(new Wall(wall)));
+        }
+
+        // Zone centrale (fantômes)
         for (int r = centerRow - 1; r <= centerRow + 1; r++) {
             for (int c = centerCol - 2; c <= centerCol + 2; c++) {
-                map.setAt(r, c, new Cell(r, c)); // cellule vide
+                map.setAt(r, c, new Cell(floor));
             }
         }
 
-        // Ajoute un tunnel reliant la gauche et la droite
-        map.setAt(centerRow, 0, new Cell(centerRow, 0));           // vide à gauche
-        map.setAt(centerRow, width - 1, new Cell(centerRow, width - 1)); // vide à droite
+        // Encadrement zone fantômes
+        for (int c = centerCol - 3; c <= centerCol + 3; c++) {
+            if (c != centerCol - 2 && c != centerCol + 2)
+                map.setAt(centerRow - 2, c, new Cell(new Wall(wall)));
+            map.setAt(centerRow + 2, c, new Cell(new Wall(wall)));
+        }
+
+        // Colonnes zone fantômes
+        for (int r = centerRow - 1; r <= centerRow + 1; r++) {
+            map.setAt(r, centerCol - 3, new Cell(new Wall(wall)));
+            map.setAt(r, centerCol + 3, new Cell(new Wall(wall)));
+        }
 
         return map;
     }
 }
-
