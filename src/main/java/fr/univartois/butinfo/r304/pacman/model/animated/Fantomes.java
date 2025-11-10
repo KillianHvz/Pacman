@@ -92,4 +92,14 @@ public class Fantomes extends AbstractAnimated {
         return moveStrategy.move(this, duree);
     }
 
+	private GhostState state; // État courant du fantôme
+
+	public void setState(GhostState newState) {
+		if (state != null) {
+			state.onLeave(this);
+		}
+		state = newState;
+		state.onEnter(this);
+	}
+
 }
