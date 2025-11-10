@@ -352,7 +352,7 @@ PacmanController o-- "1" PacmanGame
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
 | Pac-Man vulnérable                         |          State              |            |                                               |
 | Pac-Man invulnérable                       |            State            |            |                                               |
-| Fantômes vulnérables                       |                        |            |                                               |
+| Fantômes vulnérables                       |            State            |            |                                               |
 | Fantômes fuyants                           |                        |            |                                               |
 | Fantômes presque invulnérables             |                        |            |                                               |
 | Fantômes invulnérables                     |                        |            |                                               |
