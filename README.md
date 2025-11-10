@@ -350,12 +350,12 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Pac-Man vulnérable                         |          State              |            |                                               |
-| Pac-Man invulnérable                       |            State            |            |                                               |
-| Fantômes vulnérables                       |            State            |            |                                               |
-| Fantômes fuyants                           |            State            |            |                                               |
-| Fantômes presque invulnérables             |             State            |            |                                               |
-| Fantômes invulnérables                     |                        |            |                                               |
+| Pac-Man vulnérable                         |          State              |            |              Léo                                 |
+| Pac-Man invulnérable                       |            State            |            |              Léo                                 |
+| Fantômes vulnérables                       |            State            |            |              Enzo                                 |
+| Fantômes fuyants                           |            State            |            |               Enzo                                 |
+| Fantômes presque invulnérables             |             State            |            |              Enzo                                  |
+| Fantômes invulnérables                     |             State            |            |              Enzo                                  |
 | Réutilisation des fantômes existants       |                        |            |                                               |
 | Ajout des méga-gommes                      |                        |            |                                               |
 
