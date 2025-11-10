@@ -256,5 +256,41 @@ public final class PacmanGame {
         return player;
     }
 
+    private void placeAnimatedAtRandomEmptyCell(IAnimated animated) {
+        List<Cell> spawnable = gameMap.getEmptyCells();
+        if (spawnable.isEmpty()) return;
+
+        Cell cell = spawnable.get(RANDOM.nextInt(spawnable.size()));
+        int cellSize = spriteStore.getSpriteSize();
+
+        int centeredX = cell.getColumn() * cellSize + (cellSize - animated.getWidth()) / 2;
+        int centeredY = cell.getRow() * cellSize + (cellSize - animated.getHeight()) / 2;
+
+        animated.setX(centeredX);
+        animated.setY(centeredY);
+    }
+
+    public void resetRound() {
+        stopMoving();
+        for (IAnimated a : movingObjects) {
+            a.setHorizontalSpeed(0);
+            a.setVerticalSpeed(0);
+        }
+
+        // Repositionne Pac-Man
+        placeAnimatedAtRandomEmptyCell(player);
+
+        // Repositionne tous les fantômes
+        for (IAnimated a : animatedObjects) {
+            if (a instanceof Fantomes g) {
+                placeAnimatedAtRandomEmptyCell(g);
+            }
+        }
+
+        // Invincibilité pour éviter de mourir instantanément
+        player.setInvincibleForMillis(2000);
+    }
+
+
 }
 
