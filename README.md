@@ -350,8 +350,8 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Pac-Man vulnérable                         |                        |            |                                               |
-| Pac-Man invulnérable                       |                        |            |                                               |
+| Pac-Man vulnérable                         |          State              |            |                                               |
+| Pac-Man invulnérable                       |            State            |            |                                               |
 | Fantômes vulnérables                       |                        |            |                                               |
 | Fantômes fuyants                           |                        |            |                                               |
 | Fantômes presque invulnérables             |                        |            |                                               |
