@@ -16,6 +16,7 @@ public class Pacman extends AbstractAnimated {
    
     private final IntegerProperty lives;
     private final IntegerProperty score;
+    private EtatPacman etatActuel;
 
 
     @Override
@@ -62,6 +63,13 @@ public class Pacman extends AbstractAnimated {
         }
     }
 
+    public void setEtat(EtatPacman nouvelEtat) {
+        this.etatActuel = nouvelEtat;
+    }
+
+    public EtatPacman getEtat() {
+        return etatActuel;
+    }
 
 
 
