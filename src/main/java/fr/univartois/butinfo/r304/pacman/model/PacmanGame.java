@@ -261,6 +261,13 @@ public final class PacmanGame {
     public Pacman getPlayer() {
         return player;
     }
-
+    // >>> ADDED
+    /**
+     * Méthode appelée lorsque Pac-Man mange une méga-gomme.
+     */
+    public void megaPacGumEaten() {
+        System.out.println("Pac-Man a mangé une méga-gomme !");
+    }
+    // <<< ADDED
 }
 
