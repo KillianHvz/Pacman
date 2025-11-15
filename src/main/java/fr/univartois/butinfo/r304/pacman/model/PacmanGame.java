@@ -9,6 +9,8 @@ import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import javafx.animation.AnimationTimer;
+import fr.univartois.butinfo.r304.pacman.model.map.MegaPacGum;
+
 
 /**
  * Classe représentant le jeu Pac-Man.
@@ -17,8 +19,14 @@ import javafx.animation.AnimationTimer;
  * @author 
  */
 public final class PacmanGame {
-    public static final Random RANDOM = new Random();
+	public static final Random RANDOM = new Random();
     public static final int DEFAULT_SPEED = 150;
+
+    /**
+     * Probabilité qu’une pac-gomme soit une méga-gomme.
+     * Ici : 10 % des gommes seront des méga-gommes.
+     */
+    private static final double MEGA_GUM_PROBABILITY = 0.10;
 
     private final int width;
     private final int height;
@@ -74,9 +82,10 @@ public final class PacmanGame {
         // Choix aléatoire d’un générateur
         int choice = RANDOM.nextInt(3); // 0, 1 ou 2
         switch (choice) {
-            case 0 -> mapGenerator = new MapGenerator(spriteStore); // labyrinthe classique
+            case 0 -> mapGenerator = new MapGenerator(spriteStore);           // labyrinthe classique
             case 1 -> mapGenerator = new SimpleBorderMapGenerator(spriteStore); // bordures seulement
-            case 2 -> mapGenerator = new ClassicMapGenerator(spriteStore); // génération aléatoire
+            case 2 -> mapGenerator = new ClassicMapGenerator(spriteStore);   // génération aléatoire
+            default -> mapGenerator = new MapGenerator(spriteStore);
         }
 
         GameMap map = mapGenerator.generateMap(cellsHeight, cellsWidth);
@@ -123,8 +132,7 @@ public final class PacmanGame {
                 // carte simple : déplacement lent et aléatoire
                 ghost.setBaseSpeed(100.0);
                 ghost.setMoveStrategy(new RandomGhostMoveStrategy());
-            }
-            else if (mapGenerator instanceof ClassicMapGenerator) {
+            } else if (mapGenerator instanceof ClassicMapGenerator) {
                 // carte très ouverte : fantômes rapides et agressifs
                 ghost.setBaseSpeed(250.0);
                 if (ghost.getCouleur() == Fantomes.Couleurs.ROUGE)
@@ -133,8 +141,7 @@ public final class PacmanGame {
                     ghost.setMoveStrategy(new FleeingGhostMoveStrategy());
                 else
                     ghost.setMoveStrategy(new RandomGhostMoveStrategy());
-            }
-            else if (mapGenerator instanceof MapGenerator) {
+            } else if (mapGenerator instanceof MapGenerator) {
                 // carte classique : équilibre
                 ghost.setBaseSpeed(180.0);
                 if (ghost.getCouleur() == Fantomes.Couleurs.ROUGE)
@@ -149,21 +156,40 @@ public final class PacmanGame {
             spawnAnimated(ghost);
         }
 
-        // Pac-gommes
+        // Pac-gommes + méga-gommes
         Sprite gumSprite = spriteStore.getSprite("pacgum");
+        // Pour l’instant on réutilise le même sprite pour la méga-gomme.
+        // Tu pourras mettre un sprite différent si tu en as un.
+        Sprite megaGumSprite = spriteStore.getSprite("pacgum");
+
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size();
+
         for (Cell cell : emptyCells) {
-            PacGommes gum = new PacGommes(
-                    this,
-                    cell.getColumn() * spriteStore.getSpriteSize(),
-                    cell.getRow() * spriteStore.getSpriteSize(),
-                    gumSprite
-            );
-            addAnimated(gum);
+            double x = cell.getColumn() * spriteStore.getSpriteSize();
+            double y = cell.getRow() * spriteStore.getSpriteSize();
+
+            if (RANDOM.nextDouble() < MEGA_GUM_PROBABILITY) {
+                // Méga-gomme
+                MegaPacGum mega = new MegaPacGum(
+                        this,
+                        x,
+                        y,
+                        megaGumSprite
+                );
+                addAnimated(mega);
+            } else {
+                // Pac-gomme classique
+                PacGommes gum = new PacGommes(
+                        this,
+                        x,
+                        y,
+                        gumSprite
+                );
+                addAnimated(gum);
+            }
         }
     }
-
 
     private void initStatistics() {
         controller.bindLife(player.getLives());
@@ -183,21 +209,25 @@ public final class PacmanGame {
     public void moveUp() {
         stopMoving();
         player.setVerticalSpeed(-DEFAULT_SPEED);
+        player.setRotate(270);
     }
 
     public void moveRight() {
         stopMoving();
         player.setHorizontalSpeed(DEFAULT_SPEED);
+        player.setRotate(0);
     }
 
     public void moveDown() {
         stopMoving();
         player.setVerticalSpeed(DEFAULT_SPEED);
+        player.setRotate(90);
     }
 
     public void moveLeft() {
         stopMoving();
         player.setHorizontalSpeed(-DEFAULT_SPEED);
+        player.setRotate(180);
     }
 
     public void stopMoving() {
@@ -224,6 +254,7 @@ public final class PacmanGame {
 
     public void removeAnimated(IAnimated object) {
         animatedObjects.remove(object);
+        movingObjects.remove(object);
         object.onDespawn();
         object.onDestruction();
     }
@@ -234,13 +265,27 @@ public final class PacmanGame {
             animated.onDestruction();
         }
         animatedObjects.clear();
+        movingObjects.clear();
     }
 
     public void pacGumEaten(IAnimated gum) {
         nbGums--;
         removeAnimated(gum);
-        if (nbGums <= 0)
+        if (nbGums <= 0) {
             gameOver("YOU WIN!");
+        }
+    }
+
+    /**
+     * Méthode appelée lorsque Pac-Man mange une méga-gomme.
+     * On utilise la même logique de base qu'une pac-gomme classique.
+     */
+    public void megaPacGumEaten(IAnimated gum) {
+        System.out.println("Pac-Man a mangé une méga-gomme !");
+        // Compte et supprime la gomme comme une pac-gomme normale
+        pacGumEaten(gum);
+
+        // TODO : ajouter ici les effets spéciaux (fantômes effrayés, bonus de score, etc.).
     }
 
     public void playerIsDead() {
@@ -293,4 +338,3 @@ public final class PacmanGame {
 
 
 }
-
