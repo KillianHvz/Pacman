@@ -1,6 +1,7 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
 
+import fr.univartois.butinfo.r304.pacman.model.map.MegaPacGum;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
@@ -8,6 +9,7 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacGommes;
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
 
 
 
@@ -47,27 +49,45 @@ public class Pacman extends AbstractAnimated {
             lives.set(lives.get() - 1);
         }
     }
-   
+
     public void collidedWith(IAnimated other) {
-        if (other instanceof PacGommes) {
-            if (isOnSameTile(other)) {
-                score.set(score.get() + 10);
-                game.pacGumEaten(other);
-            }
+
+        // 1) MÉGA-GOMME : +50 et fantômes vulnérables
+        if (other instanceof MegaPacGum mega) {
+            // Score
+            score.set(score.get() + 50);
+            // Logique côté jeu : enlever la gomme + rendre les fantômes vulnérables
+            game.megaPacGumEaten(mega);
         }
-        else if (other instanceof Fantomes) {
-            // Empêche les pertes multiples d’un coup
-            if (!isInvincible()) {
+
+        // 2) PAC-GOMME NORMALE : +10
+        else if (other instanceof PacGommes) {
+            score.set(score.get() + 10);
+            game.pacGumEaten(other);
+        }
+
+        // 3) FANTOMES
+
+        else if (other instanceof Fantomes ghost) {
+
+            if (ghost.isVulnerable()) {
+                // Fantôme vulnérable : Pacman le mange
+                score.set(score.get() + 500);
+                game.removeAnimated(ghost);
+            } else if (!isInvincible()) {
+                // Fantôme normal : Pacman perd une vie
                 loseLife();
                 if (lives.get() > 0) {
-                    // relance de manche, sans recréer la carte ni les gommes
                     game.resetRound();
                 } else {
                     game.playerIsDead();
                 }
             }
         }
+
     }
+
+
 
     public void setEtat(EtatPacman nouvelEtat) {
         this.etatActuel = nouvelEtat;

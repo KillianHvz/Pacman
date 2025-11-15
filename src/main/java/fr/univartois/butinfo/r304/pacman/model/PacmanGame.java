@@ -160,7 +160,9 @@ public final class PacmanGame {
         Sprite gumSprite = spriteStore.getSprite("pacgum");
         // Pour l’instant on réutilise le même sprite pour la méga-gomme.
         // Tu pourras mettre un sprite différent si tu en as un.
-        Sprite megaGumSprite = spriteStore.getSprite("pacgum");
+        Sprite megaGumSprite = spriteStore.getSprite("megagum");
+        megaGumSprite.setWidth((int)(cellSize * 0.9));
+        megaGumSprite.setHeight((int)(cellSize * 0.9));
 
         List<Cell> emptyCells = gameMap.getEmptyCells();
         nbGums = emptyCells.size();
@@ -281,12 +283,18 @@ public final class PacmanGame {
      * On utilise la même logique de base qu'une pac-gomme classique.
      */
     public void megaPacGumEaten(IAnimated gum) {
-        System.out.println("Pac-Man a mangé une méga-gomme !");
-        // Compte et supprime la gomme comme une pac-gomme normale
-        pacGumEaten(gum);
+        nbGums--;
+        removeAnimated(gum);
 
-        // TODO : ajouter ici les effets spéciaux (fantômes effrayés, bonus de score, etc.).
+        // Tous les fantômes deviennent vulnérables
+        for (IAnimated animated : animatedObjects) {
+            if (animated instanceof Fantomes ghost) {
+                ghost.setState(new GhostVulnerableState());
+            }
+        }
     }
+
+
 
     public void playerIsDead() {
         gameOver("YOU HAVE BEEN KILLED!");

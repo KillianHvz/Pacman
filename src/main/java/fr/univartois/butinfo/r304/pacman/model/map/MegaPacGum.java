@@ -1,5 +1,6 @@
 package fr.univartois.butinfo.r304.pacman.model.map;
 
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacGommes;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
@@ -33,10 +34,12 @@ public class MegaPacGum extends PacGommes {
      * @param pacman Le joueur.
      */
     @Override
-    public void collideWithPacMan(Pacman pacman) {
-        if (!isDestroyed()) {
-            setDestroyed(true);
-            game.megaPacGumEaten(); // méthode que tu as ajoutée dans PacmanGame
+    public void collideWithPacman(Pacman pacman) {
+        if (isDestroyed()) {
+            return;
         }
+
+        setDestroyed(true);              // côté objet
+        game.megaPacGumEaten(this);      // côté jeu
     }
 }
