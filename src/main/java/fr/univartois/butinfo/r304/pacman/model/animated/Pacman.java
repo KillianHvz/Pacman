@@ -16,6 +16,7 @@ public class Pacman extends AbstractAnimated {
    
     private final IntegerProperty lives;
     private final IntegerProperty score;
+    private EtatPacman etatActuel;
 
 
     @Override
@@ -53,15 +54,28 @@ public class Pacman extends AbstractAnimated {
                 score.set(score.get() + 10);
                 game.pacGumEaten(other);
             }
-        } 
+        }
         else if (other instanceof Fantomes) {
-            loseLife();
-            if (lives.get() <= 0) {
-                game.playerIsDead();
+            // Empêche les pertes multiples d’un coup
+            if (!isInvincible()) {
+                loseLife();
+                if (lives.get() > 0) {
+                    // relance de manche, sans recréer la carte ni les gommes
+                    game.resetRound();
+                } else {
+                    game.playerIsDead();
+                }
             }
         }
     }
 
+    public void setEtat(EtatPacman nouvelEtat) {
+        this.etatActuel = nouvelEtat;
+    }
+
+    public EtatPacman getEtat() {
+        return etatActuel;
+    }
 
 
 
@@ -78,6 +92,16 @@ public class Pacman extends AbstractAnimated {
             && pacmanCell.getColumn() == otherCell.getColumn();
     }
 
-  
+    private long invincibleUntilMs = 0;
+
+    public boolean isInvincible() {
+        return System.currentTimeMillis() < invincibleUntilMs;
+    }
+
+    public void setInvincibleForMillis(long durationMs) {
+        invincibleUntilMs = System.currentTimeMillis() + durationMs;
+    }
+
+
 }
 
