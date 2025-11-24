@@ -1,6 +1,7 @@
 package fr.univartois.butinfo.r304.pacman.model;
 
 import java.util.List;
+
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -20,7 +21,7 @@ import fr.univartois.butinfo.r304.pacman.model.map.MegaPacGum;
  */
 public final class PacmanGame {
 	public static final Random RANDOM = new Random();
-    public static final int DEFAULT_SPEED = 150;
+    public static final int DEFAULT_SPEED = 60;
 
     /**
      * Probabilité qu’une pac-gomme soit une méga-gomme.
@@ -106,8 +107,8 @@ public final class PacmanGame {
 
         // Création du joueur
         Sprite pacmanSprite = spriteStore.getSprite("pacman/half-open");
-        pacmanSprite.setWidth((int) (cellSize * 0.8));
-        pacmanSprite.setHeight((int) (cellSize * 0.8));
+        pacmanSprite.setWidth((int) (cellSize * 0.6));
+        pacmanSprite.setHeight((int) (cellSize * 0.6));
         player = new Pacman(this, 0, 0, pacmanSprite, 3);
         animatedObjects.add(player);
         spawnAnimated(player);
