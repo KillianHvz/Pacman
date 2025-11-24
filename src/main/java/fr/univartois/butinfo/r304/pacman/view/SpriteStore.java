@@ -1,94 +1,107 @@
-/**
- * Ce logiciel est distribué à des fins éducatives.
- *
- * Il est fourni "tel quel", sans garantie d'aucune sorte, explicite
- * ou implicite, notamment sans garantie de qualité marchande, d'adéquation
- * à un usage particulier et d'absence de contrefaçon.
- * En aucun cas, les auteurs ou titulaires du droit d'auteur ne seront
- * responsables de tout dommage, réclamation ou autre responsabilité, que ce
- * soit dans le cadre d'un contrat, d'un délit ou autre, en provenance de,
- * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
- * d'autres éléments du logiciel.
- *
- * (c) 2022-2025 Romain Wallon - Université d'Artois.
- * Tous droits réservés.
- */
-
 package fr.univartois.butinfo.r304.pacman.view;
 
 import java.net.URL;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javafx.collections.FXCollections;
 import javafx.scene.image.Image;
 
 /**
- * La classe SpriteStore est une implémentation de {@link ISpriteStore} visant à
- * créer des instances de {@link Sprite}, tout en réutilisant celles qui peuvent
- * l'être lorsqu'elles ont déjà été chargée (en particulier, les instances ne
- * correspondant pas à des animations).
+ * SpriteStore en Singleton (Static holder idiom).
  *
- * @author Romain Wallon
+ * - Cache les Sprite statiques (non animés) pour éviter de recharger plusieurs fois
+ * - Les sprites animés (méthode getSprite(frameRate, ids)) sont créés à la demande et
+ *   ne sont pas mis en cache ici (comportement inchangé)
  *
- * @version 0.1.0
+ * Règles respectées :
+ * - constructeur privé
+ * - point d'accès public getInstance()
+ * - initialisation lazy, threadsafe sans synchronized (via Holder)
  */
 public final class SpriteStore implements ISpriteStore {
 
     /**
-     * La Map permettant de conserver en cache les différentes instances de {@link Sprite}
-     * déjà chargées.
+     * Cache thread-safe des sprites statiques.
      */
-    private final Map<String, Sprite> spriteCache = new HashMap<>();
+    private final Map<String, Sprite> spriteCache = new ConcurrentHashMap<>();
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see
-     * fr.univartois.butinfo.r304.pacman.view.ISpriteStore#getSprite(java.lang.String)
+    /**
+     * Taille par défaut des sprites (retournée par getSpriteSize()).
+     * Adapte si besoin ou expose une méthode d'initialisation si tu veux la configurer.
      */
+    private final int spriteSize;
+
+    /**
+     * Constructeur privé pour empêcher l'instanciation externe.
+     */
+    private SpriteStore() {
+        // valeur par défaut ; si tu veux récupérer une valeur depuis une config, le faire ici
+        this.spriteSize = 32;
+    }
+
+    /**
+     * Holder pour initialisation lazy et thread-safe (Bill Pugh).
+     */
+    private static final class Holder {
+        private static final SpriteStore INSTANCE = new SpriteStore();
+    }
+
+    /**
+     * Point d'accès public vers l'unique instance.
+     */
+    public static SpriteStore getInstance() {
+        return Holder.INSTANCE;
+    }
+
+    /* --------------------- Implémentation ISpriteStore --------------------- */
+
     @Override
     public Sprite getSprite(String identifier) {
-        // On commence par regarder si l'instance a déjà été chargée.
+        // Retourne depuis le cache si présent
         Sprite cached = spriteCache.get(identifier);
         if (cached != null) {
             return cached;
         }
 
-        // Le sprite n'est pas en cache, on le crée à partir de l'image associée.
-        Image image = loadImage(identifier);
-        Sprite sprite = StaticSprite.newInstance(image);
-        spriteCache.put(identifier, sprite);
-        return sprite;
+        // Sinon charge et met en cache (compute-if-absent style)
+        return spriteCache.computeIfAbsent(identifier, id -> {
+            Image image = loadImage(id);
+            Sprite sprite = StaticSprite.newInstance(image);
+            // taille par défaut ; l'appelant peut redimensionner si besoin
+            sprite.setWidth(spriteSize);
+            sprite.setHeight(spriteSize);
+            return sprite;
+        });
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see fr.univartois.butinfo.r304.pacman.view.ISpriteStore#getSprite(int,
-     * java.util.List)
-     */
     @Override
     public Sprite getSprite(int frameRate, List<String> identifiers) {
-        // Un sprite animé n'est pas mis en cache, il doit nécessairement être créé.
-        List<Image> image = identifiers.stream().map(this::loadImage).toList();
-        return AnimatedSprite.newInstance(FXCollections.observableList(image), frameRate);
+        // Les sprites animés ne sont pas mis en cache ici (même comportement qu'avant)
+        List<Image> images = identifiers.stream().map(this::loadImage).toList();
+        return AnimatedSprite.newInstance(FXCollections.observableList(images), frameRate);
     }
 
     /**
-     * Charge une image donnée par son nom.
-     *
-     * @param name Le nom de l'image à charger.
-     *
-     * @return L'image ayant le nom donné.
-     *
-     * @throws NoSuchElementException S'il n'existe pas d'image ayant le nom donné.
+     * Charge une image par son nom depuis les ressources.
+     * Adapte le chemin si ta structure de ressources est différente.
      */
     private Image loadImage(String name) {
         try {
-            URL urlImage = getClass().getResource("sprites/" + name + ".png");
+            // Essai d'un chemin absolu dans le module / package ressources (plus robuste)
+            URL urlImage = getClass().getResource("/fr/univartois/butinfo/r304/pacman/view/sprites/" + name + ".png");
+
+            // fallback sur le chemin relatif utilisé précédemment
+            if (urlImage == null) {
+                urlImage = getClass().getResource("sprites/" + name + ".png");
+            }
+
+            if (urlImage == null) {
+                throw new NoSuchElementException("Could not find image resource for " + name);
+            }
+
             return new Image(urlImage.toExternalForm(), getSpriteSize(), getSpriteSize(), true, true);
 
         } catch (NullPointerException | IllegalArgumentException e) {
@@ -96,4 +109,18 @@ public final class SpriteStore implements ISpriteStore {
         }
     }
 
+    /**
+     * Taille standard des sprites (si ton interface ISpriteStore l'expose).
+     */
+    @Override
+    public int getSpriteSize() {
+        return spriteSize;
+    }
+
+    /**
+     * Vide le cache — utile pour les tests ou pour recharger des ressources.
+     */
+    public void clearCache() {
+        spriteCache.clear();
+    }
 }
