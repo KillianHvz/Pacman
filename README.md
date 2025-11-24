@@ -365,7 +365,7 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ---------------------------------------------------- | ---------------------- | ---------- | --------------------------------------------- |
-| Définition d'un seul `SpriteStore`                   |                        |            |                                               |
+| Définition d'un seul `SpriteStore`                   |         Singleton               |          |  Killian                                               |
 | Définition d'une seule instance quand c'est possible |                        |            |                                               |
 | Ajout des bonus (préciser lesquels)                  |                        |            |                                               |
 | Ajout des bonus multiples                            |                        |            |                                               |
