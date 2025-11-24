@@ -12,12 +12,15 @@ import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import javafx.animation.AnimationTimer;
 import fr.univartois.butinfo.r304.pacman.model.map.MegaPacGum;
 
+import javafx.animation.PauseTransition;
+import javafx.application.Platform;
+import javafx.util.Duration;
 
 /**
  * Classe représentant le jeu Pac-Man.
  * Gère la carte, les personnages et l'animation du jeu.
- * 
- * @author 
+ *
+ * @author
  */
 public final class PacmanGame {
 	public static final Random RANDOM = new Random();
@@ -344,6 +347,5 @@ public final class PacmanGame {
         // Invincibilité pour éviter de mourir instantanément
         player.setInvincibleForMillis(2000);
     }
-
 
 }
