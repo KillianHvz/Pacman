@@ -1,21 +1,29 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
+import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
 public class GhostVulnerableState extends AbstractGhostState {
 
     private static final long VULNERABLE_DURATION = 7000;
+    
 
     @Override
     public void onEnter(Fantomes ghost) {
         // Devient vulnérable
         ghost.setVulnerable(true);
-
+        
         // Sprite bleu + vitesse réduite
-        ghost.setSprite(ghost.game.getSpriteStore().getSprite("ghosts/afraid/1"));
-        ghost.setBaseSpeed(150.0);
+        Sprite sprite = ghost.game.getSpriteStore().getSprite("ghosts/afraid/1");
+        ghost.setSprite(sprite);
 
+        // Même logique que pour Pacman : réduire la taille
+        int cellSize = ghost.game.getSpriteStore().getSpriteSize();
+        sprite.setWidth((int) (cellSize * 0.6));
+        sprite.setHeight((int) (cellSize * 0.6));
+        ghost.setBaseSpeed(80.0);
+        ghost.setMoveStrategy(new FleeingGhostMoveStrategy());
         // Timer de 7 secondes
         PauseTransition timer = new PauseTransition(Duration.millis(VULNERABLE_DURATION));
         timer.setOnFinished(e -> {
@@ -30,7 +38,8 @@ public class GhostVulnerableState extends AbstractGhostState {
                 ghost.setSprite(
                         ghost.game.getSpriteStore().getSprite("ghosts/" + colorName + "/1")
                 );
-                ghost.setBaseSpeed(200.0);
+                ghost.setBaseSpeed(80.0);
+                ghost.setMoveStrategy(new RandomGhostMoveStrategy());
             }
         });
         timer.play();
@@ -38,8 +47,8 @@ public class GhostVulnerableState extends AbstractGhostState {
 
     @Override
     public void onCollideWithPacman(Fantomes ghost, Pacman pacman) {
-        // Pacman mange le fantôme vulnérable -> +200 points
-        pacman.getScore().set(pacman.getScore().get() + 200);
+        // Pacman mange le fantôme vulnérable -> +50 points
+        pacman.getScore().set(pacman.getScore().get() + 50);
 
         // Le fantôme disparaît
         ghost.game.removeAnimated(ghost);
