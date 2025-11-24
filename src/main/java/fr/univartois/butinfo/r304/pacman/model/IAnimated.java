@@ -283,6 +283,8 @@ public interface IAnimated {
      */
     void collideWithPacGommes(PacGommes pacgommes);
     
+   
+
     
     
 

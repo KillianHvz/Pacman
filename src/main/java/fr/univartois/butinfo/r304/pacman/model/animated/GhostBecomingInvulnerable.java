@@ -25,7 +25,7 @@ public class GhostBecomingInvulnerable extends AbstractGhostState {
     public void onEnter(Fantomes ghost) {
         String color = ghost.getCouleur().name().toLowerCase();
         ghost.setSprite(ghost.getGame().getSpriteStore().getSprite("ghosts/" + color + "/1"));
-        ghost.setBaseSpeed(120.0);
+        ghost.setBaseSpeed(70.0);
         startTime = System.currentTimeMillis();
     }
 
