@@ -7,7 +7,7 @@ import java.util.Random;
  */
 public class RandomGhostMoveStrategy implements GhostMoveStrategy {
     
-    private static final double DEFAULT_SPEED = 200.0;
+    private static final double DEFAULT_SPEED = 50.0;
     private final double speed;
     
     public RandomGhostMoveStrategy() {
