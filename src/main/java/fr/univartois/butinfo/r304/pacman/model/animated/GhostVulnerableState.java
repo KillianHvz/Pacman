@@ -6,7 +6,7 @@ import javafx.util.Duration;
 
 public class GhostVulnerableState extends AbstractGhostState {
 
-    private static final long VULNERABLE_DURATION = 7000;
+    private static final long VULNERABLE_DURATION = 9000;
     
 
     @Override
@@ -22,7 +22,7 @@ public class GhostVulnerableState extends AbstractGhostState {
         int cellSize = ghost.game.getSpriteStore().getSpriteSize();
         sprite.setWidth((int) (cellSize * 0.6));
         sprite.setHeight((int) (cellSize * 0.6));
-        ghost.setBaseSpeed(80.0);
+        ghost.setBaseSpeed(55.0);
         ghost.setMoveStrategy(new FleeingGhostMoveStrategy());
         // Timer de 7 secondes
         PauseTransition timer = new PauseTransition(Duration.millis(VULNERABLE_DURATION));
@@ -38,7 +38,7 @@ public class GhostVulnerableState extends AbstractGhostState {
                 ghost.setSprite(
                         ghost.game.getSpriteStore().getSprite("ghosts/" + colorName + "/1")
                 );
-                ghost.setBaseSpeed(80.0);
+                ghost.setBaseSpeed(50.0);
                 ghost.setMoveStrategy(new RandomGhostMoveStrategy());
             }
         });
