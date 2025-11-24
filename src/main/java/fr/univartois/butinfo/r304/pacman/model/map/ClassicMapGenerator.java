@@ -26,68 +26,69 @@ public class ClassicMapGenerator implements ILabyrinthe {
 
     @Override
     public GameMap generateMap(int height, int width) {
-        // 1) Base saine : toutes les cellules ont déjà un sprite non-null
-        GameMap map = new MapGenerator(spriteStore).generateMap(height, width);
+        Sprite wall = spriteStore.getSprite("wall");
+        Sprite floor = spriteStore.getSprite("path"); 
 
-        Sprite wallSprite = spriteStore.getSprite("wall");
-        // Si jamais "wall" était introuvable dans le spritesheet, on évite une autre NPE
-        if (wallSprite == null) {
-            throw new IllegalStateException("Sprite 'wall' introuvable dans le SpriteStore.");
+        // Dimensions fixes pour s'adapter à 800x500
+        int mapHeight = 15;
+        int mapWidth = 19;
+
+        GameMap map = new GameMap(mapHeight, mapWidth);
+
+        int centerRow = mapHeight / 2;
+        int centerCol = mapWidth / 2;
+
+        for (int r = 0; r < mapHeight; r++) {
+            for (int c = 0; c < mapWidth; c++) {
+                map.setAt(r, c, new Cell(floor));
+            }
         }
 
-        // Définition de la zone centrale et du tunnel pour "exclusions" (on n'y met PAS de mur)
-        int centerRow = height / 2;
-        int centerCol = width / 2;
-        // Zone fantômes : un petit rectangle au centre
-        final int minR = Math.max(1, centerRow - 1);
-        final int maxR = Math.min(height - 2, centerRow + 1);
-        final int minC = Math.max(1, centerCol - 2);
-        final int maxC = Math.min(width - 2, centerCol + 2);
-
-        // Bordure : on pose des murs sauf pour les 2 bouches de tunnel (gauche/droite sur la ligne centerRow)
-        for (int row = 0; row < height; row++) {
-            for (int col = 0; col < width; col++) {
-                boolean isBorder = (row == 0 || row == height - 1 || col == 0 || col == width - 1);
-
-                // On exclut les ouvertures du tunnel (gauche/droite sur la ligne centrale)
-                boolean isTunnelMouth = (row == centerRow) && (col == 0 || col == width - 1);
-
-                if (isBorder && !isTunnelMouth) {
-                    map.setAt(row, col, new Cell(new Wall(wallSprite)));
+        for (int r = 0; r < mapHeight; r++) {
+            for (int c = 0; c < mapWidth; c++) {
+                boolean isTunnel = (r == centerRow && (c == 0 || c == mapWidth - 1));
+                if ((r == 0 || r == mapHeight - 1 || c == 0 || c == mapWidth - 1) && !isTunnel) {
+                    map.setAt(r, c, new Cell(new Wall(wall)));
                 }
             }
         }
 
-        // Murs horizontaux internes (avec exclusions : zone centrale + bouches de tunnel)
-        for (int row = 2; row < height - 2; row += 4) {
-            for (int col = 1; col < width - 1; col++) {
 
-                // Exclure la zone centrale
-                boolean inCenterZone = (row >= minR && row <= maxR && col >= minC && col <= maxC);
-                // Exclure les bouches du tunnel
-                boolean isTunnelMouth = (row == centerRow) && (col == 0 || col == width - 1);
+        for (int c = 2; c < mapWidth - 2; c++) {
+            if (c != centerCol) map.setAt(2, c, new Cell(new Wall(wall)));
+        }
 
-                if (!inCenterZone && !isTunnelMouth) {
-                    if (col % 3 != 0) {
-                        map.setAt(row, col, new Cell(new Wall(wallSprite)));
-                    }
-                }
+        // Ligne horizontale basse
+        for (int c = 2; c < mapWidth - 2; c++) {
+            if (c != centerCol) map.setAt(mapHeight - 3, c, new Cell(new Wall(wall)));
+        }
+
+        // Barres verticales internes
+        for (int r = 4; r < mapHeight - 4; r++) {
+            map.setAt(r, 3, new Cell(new Wall(wall)));
+            map.setAt(r, mapWidth - 4, new Cell(new Wall(wall)));
+        }
+
+        // Zone centrale (fantômes)
+        for (int r = centerRow - 1; r <= centerRow + 1; r++) {
+            for (int c = centerCol - 2; c <= centerCol + 2; c++) {
+                map.setAt(r, c, new Cell(floor));
             }
         }
 
-        // Murs verticaux internes (même exclusions)
-        for (int col = 3; col < width - 3; col += 4) {
-            for (int row = 1; row < height - 1; row++) {
-                boolean inCenterZone = (row >= minR && row <= maxR && col >= minC && col <= maxC);
-                boolean isTunnelMouth = (row == centerRow) && (col == 0 || col == width - 1);
-
-                if (!inCenterZone && !isTunnelMouth) {
-                    if (row % 4 != 0) {
-                        map.setAt(row, col, new Cell(new Wall(wallSprite)));
-                    }
-                }
-            }
+        // Encadrement zone fantômes
+        for (int c = centerCol - 3; c <= centerCol + 3; c++) {
+            if (c != centerCol - 2 && c != centerCol + 2)
+                map.setAt(centerRow - 2, c, new Cell(new Wall(wall)));
+            map.setAt(centerRow + 2, c, new Cell(new Wall(wall)));
         }
+
+        // Colonnes zone fantômes
+        for (int r = centerRow - 1; r <= centerRow + 1; r++) {
+            map.setAt(r, centerCol - 3, new Cell(new Wall(wall)));
+            map.setAt(r, centerCol + 3, new Cell(new Wall(wall)));
+        }
+
         return map;
     }
 }

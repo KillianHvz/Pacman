@@ -18,6 +18,7 @@ public class Fantomes extends AbstractAnimated {
 	private long dernierChangement = 0L;
 	private double vitesseBase = 200.0;
     private GhostMoveStrategy moveStrategy = new RandomGhostMoveStrategy();
+	private boolean vulnerable = false;
 	
 	public Fantomes(PacmanGame game, double xPosition, double yPosition, Sprite sprite, Couleurs couleur) {
 		super(game, xPosition, yPosition, sprite);
@@ -85,11 +86,45 @@ public class Fantomes extends AbstractAnimated {
 
 	@Override
 	public void onCollisionWith(IAnimated other) {
+		// Laisse Pacman gérer la logique
 	}
+
+
 
 	@Override
 	public boolean onStep(long duree) {
         return moveStrategy.move(this, duree);
     }
+
+	private GhostState state; // État courant du fantôme
+
+	public void setState(GhostState newState) {
+		if (state != null) {
+			state.onLeave(this);
+		}
+		state = newState;
+		state.onEnter(this);
+	}
+
+	public GhostState getState() {
+		return state;
+	}
+
+	public boolean isVulnerable() {
+		return vulnerable;
+	}
+
+	public void setVulnerable(boolean vulnerable) {
+		this.vulnerable = vulnerable;
+	}
+
+	public String getSpriteColorName() {
+		return switch (couleur) {
+			case ROUGE -> "red";
+			case ROSE  -> "pink";
+			case BLEU  -> "blue";
+			case ORANGE -> "orange";
+		};
+	}
 
 }

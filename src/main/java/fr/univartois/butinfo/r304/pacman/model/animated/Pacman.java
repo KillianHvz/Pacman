@@ -1,6 +1,7 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
 
+import fr.univartois.butinfo.r304.pacman.model.map.MegaPacGum;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
@@ -8,6 +9,7 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacGommes;
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
 
 
 
@@ -47,21 +49,45 @@ public class Pacman extends AbstractAnimated {
             lives.set(lives.get() - 1);
         }
     }
-   
+
     public void collidedWith(IAnimated other) {
-        if (other instanceof PacGommes) {
-            if (isOnSameTile(other)) {
-                score.set(score.get() + 10);
-                game.pacGumEaten(other);
-            }
-        } 
-        else if (other instanceof Fantomes) {
-            loseLife();
-            if (lives.get() <= 0) {
-                game.playerIsDead();
+
+        // 1) MÉGA-GOMME : +50 et fantômes vulnérables
+        if (other instanceof MegaPacGum mega) {
+            // Score
+            score.set(score.get() + 50);
+            // Logique côté jeu : enlever la gomme + rendre les fantômes vulnérables
+            game.megaPacGumEaten(mega);
+        }
+
+        // 2) PAC-GOMME NORMALE : +10
+        else if (other instanceof PacGommes) {
+            score.set(score.get() + 10);
+            game.pacGumEaten(other);
+        }
+
+        // 3) FANTOMES
+
+        else if (other instanceof Fantomes ghost) {
+
+            if (ghost.isVulnerable()) {
+                // Fantôme vulnérable : Pacman le mange
+                score.set(score.get() + 500);
+                game.removeAnimated(ghost);
+            } else if (!isInvincible()) {
+                // Fantôme normal : Pacman perd une vie
+                loseLife();
+                if (lives.get() > 0) {
+                    game.resetRound();
+                } else {
+                    game.playerIsDead();
+                }
             }
         }
+
     }
+
+
 
     public void setEtat(EtatPacman nouvelEtat) {
         this.etatActuel = nouvelEtat;
@@ -86,6 +112,16 @@ public class Pacman extends AbstractAnimated {
             && pacmanCell.getColumn() == otherCell.getColumn();
     }
 
-  
+    private long invincibleUntilMs = 0;
+
+    public boolean isInvincible() {
+        return System.currentTimeMillis() < invincibleUntilMs;
+    }
+
+    public void setInvincibleForMillis(long durationMs) {
+        invincibleUntilMs = System.currentTimeMillis() + durationMs;
+    }
+
+
 }
 
