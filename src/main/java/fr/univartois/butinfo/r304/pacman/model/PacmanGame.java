@@ -78,6 +78,14 @@ public final class PacmanGame {
         this.mapGenerator = mapgenerator;
     }
 
+    public List<IAnimated> getAnimatedObjects() {
+        return animatedObjects;
+    }
+
+    public GameMap getGameMap() {
+        return gameMap;
+    }
+
     private GameMap createMap() {
         int cellSize = spriteStore.getSpriteSize();
         int cellsWidth = width / cellSize;
@@ -298,6 +306,17 @@ public final class PacmanGame {
         }
     }
 
+    /**
+     * Méthode appelée lorsque Pac-Man mange un bonus.
+     * Le bonus est retiré de la liste des objets animés.
+     * 
+     * @param bonus Le bonus qui a été mangé.
+     */
+    public void bonusEaten(Object bonus) {
+        if (bonus instanceof IAnimated animated) {
+            removeAnimated(animated);
+        }
+    }
 
 
     public void playerIsDead() {

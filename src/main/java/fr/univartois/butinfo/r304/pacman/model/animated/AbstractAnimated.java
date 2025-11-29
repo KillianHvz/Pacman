@@ -526,11 +526,19 @@ public abstract class AbstractAnimated implements IAnimated {
     }
     /*
      * (non-Javadoc)
-     *
+    /**
      * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#collideWithPacGommes()
      */
     @Override
     public void collideWithPacGommes(PacGommes pacgommes) {
+        
+    }
+
+    /**
+     * @see fr.univartois.butinfo.r304.pacman.model.IAnimated#collideWithBonus()
+     */
+    @Override
+    public void collideWithBonus(Object bonus) {
         
     }
 
