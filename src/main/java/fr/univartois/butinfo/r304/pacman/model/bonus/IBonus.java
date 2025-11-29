@@ -22,7 +22,7 @@ import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
  * L'interface {@link IBonus} définit le contrat pour tous les bonus que Pac-Man peut 
  * récupérer dans le jeu.
  *
- * @author Romain Wallon
+ * @author Léo Monsterleet
  * @version 0.1.0
  */
 public interface IBonus {
