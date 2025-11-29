@@ -16,7 +16,7 @@ public class Fantomes extends AbstractAnimated {
 	private Couleurs couleur;
 	private long changerDelai = 2000L;
 	private long dernierChangement = 0L;
-	private double vitesseBase = 70.0;
+	private double vitesseBase = 50.0;
     private GhostMoveStrategy moveStrategy = new RandomGhostMoveStrategy();
 	private boolean vulnerable = false;
 	
