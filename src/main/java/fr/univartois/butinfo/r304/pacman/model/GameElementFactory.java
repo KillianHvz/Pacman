@@ -1,6 +1,6 @@
 package fr.univartois.butinfo.r304.pacman.model;
 
-import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
+import fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe;
 import fr.univartois.butinfo.r304.pacman.model.animated.GhostMoveStrategy;
 
 /**
@@ -11,9 +11,9 @@ public interface GameElementFactory {
 
     /**
      * Crée le générateur de carte pour le niveau courant.
-     * @return Le générateur de carte.
+     * @return L'interface ILabyrinthe, le contrat que tous les générateurs doivent respecter.
      */
-    MapGenerator createMapGenerator();
+    ILabyrinthe createLabyrinthGenerator(); // <-- LE NOM DE LA MÉTHODE CORRECTE
 
     /**
      * Crée la stratégie de déplacement des fantômes pour le niveau courant.
