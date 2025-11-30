@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Pac-Man Game",
+			"type": "shell",
+			"command": ".\\gradlew",
+			"args": [
+				"run"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}

@@ -282,10 +282,12 @@ public interface IAnimated {
      *
      */
     void collideWithPacGommes(PacGommes pacgommes);
-    
-   
 
-    
-    
+    /**
+     * Donne le cas où l'objet implémentant cette interface entre en collision avec un bonus.
+     *
+     * @param bonus Le bonus avec lequel il y a collision.
+     */
+    void collideWithBonus(Object bonus);
 
 }
