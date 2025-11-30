@@ -18,7 +18,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 public class GhostInvulnerableState extends AbstractGhostState{
     @Override
     public void onEnter(Fantomes ghost) {
-        ghost.setBaseSpeed(200.0);
+        ghost.setBaseSpeed(50.0);
     }
     
     @Override

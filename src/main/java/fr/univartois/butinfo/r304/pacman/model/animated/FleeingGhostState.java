@@ -22,7 +22,7 @@ public class FleeingGhostState extends AbstractGhostState{
     @Override
     public void onEnter(Fantomes ghost) {
         ghost.setSprite(ghost.getGame().getSpriteStore().getSprite("ghosts/afraid/1")); // changement de sprite pour un fantome effrayé
-        ghost.setBaseSpeed(250.0); // vitesse augmente de 50
+        ghost.setBaseSpeed(55.0); // vitesse augmente de 15
         startTime = System.currentTimeMillis(); // temps de départ
     }
     @Override
@@ -35,7 +35,7 @@ public class FleeingGhostState extends AbstractGhostState{
         if (System.currentTimeMillis() - startTime > FLEE_DURATION) { // fin du temps
             ghost.setState(new GhostInvulnerableState());
         }
-        ghost.setBaseSpeed(200); // vitesse revient à la vitesse de base
+        ghost.setBaseSpeed(50); // vitesse revient à la vitesse de base
     }
 }
 
