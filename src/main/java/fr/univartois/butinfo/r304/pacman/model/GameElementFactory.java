@@ -2,6 +2,7 @@ package fr.univartois.butinfo.r304.pacman.model;
 
 import fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe;
 import fr.univartois.butinfo.r304.pacman.model.animated.GhostMoveStrategy;
+import fr.univartois.butinfo.r304.pacman.model.bonus.IBonus;
 
 /**
  * Patron de conception : Fabrique Abstraite.
@@ -25,7 +26,7 @@ public interface GameElementFactory {
      * Crée la stratégie de gestion des bonus pour le niveau courant.
      * @return La stratégie de bonus.
      */
-    BonusStrategy createBonusStrategy();
+    IBonus createBonusStrategy();
 
     /**
      * Obtient la vitesse initiale des fantômes pour ce niveau.
