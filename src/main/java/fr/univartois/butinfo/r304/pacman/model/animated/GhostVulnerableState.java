@@ -51,7 +51,15 @@ public class GhostVulnerableState extends AbstractGhostState {
         pacman.getScore().set(pacman.getScore().get() + 50);
 
         // Le fantôme disparaît
-        ghost.game.removeAnimated(ghost);
+        ghost.setDestroyed(true);
+        // désactive les collisions
+     // Timer avant réapparition
+        PauseTransition respawnTimer = new PauseTransition(Duration.seconds(3));
+        respawnTimer.setOnFinished(e -> {
+            ghost.respawn();// Retour au spawn + état normal
+            ghost.game.addAnimated(ghost);  // Réintégration dans le jeu
+        });
+        respawnTimer.play();
     }
 
     @Override

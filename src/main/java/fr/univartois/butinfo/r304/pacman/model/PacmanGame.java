@@ -38,6 +38,7 @@ public final class PacmanGame {
     private int nbGhosts;
     private int nbGums;
 
+
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
