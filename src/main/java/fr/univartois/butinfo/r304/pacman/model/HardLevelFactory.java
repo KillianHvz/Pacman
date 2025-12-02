@@ -1,54 +1,63 @@
 package fr.univartois.butinfo.r304.pacman.model;
 
 import fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe;
-// Assure-toi d'importer tes classes concrètes ici, par exemple :
-// import fr.univartois.butinfo.r304.pacman.model.map.RandomLabyrinthGenerator;
-// import fr.univartois.butinfo.r304.pacman.model.animated.TrackingGhostMoveStrategy;
-// import fr.univartois.butinfo.r304.pacman.model.bonus.RareBonusStrategy;
-
+import fr.univartois.butinfo.r304.pacman.model.map.ClassicMapGenerator;
 import fr.univartois.butinfo.r304.pacman.model.animated.GhostMoveStrategy;
+import fr.univartois.butinfo.r304.pacman.model.animated.ChasingGhostMoveStrategy;
 import fr.univartois.butinfo.r304.pacman.model.bonus.IBonus;
+import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 
+/**
+ * Factory for the "Hard" difficulty level.
+ * Features:
+ * - Classic Labyrinth (lots of walls)
+ * - Chasing Ghosts (they follow Pac-Man)
+ * - High Speed
+ * - Rare Bonuses
+ */
 public class HardLevelFactory implements GameElementFactory {
 
-    // Constructeur vide (par défaut)
-    public HardLevelFactory() {
+    /**
+     * The sprite store used to retrieve images for the map generation.
+     */
+    private final ISpriteStore spriteStore;
+
+    /**
+     * Creates a new HardLevelFactory.
+     *
+     * @param spriteStore The sprite provider used to generate the map.
+     */
+    public HardLevelFactory(ISpriteStore spriteStore) {
+        this.spriteStore = spriteStore;
     }
 
     @Override
     public ILabyrinthe createLabyrinthGenerator() {
-        // Pour un niveau difficile, on peut vouloir une carte complexe ou aléatoire.
-        // Remplace 'RandomLabyrinthGenerator' par ta classe concrète de génération de carte.
-        // return new RandomLabyrinthGenerator(); 
-        return null; // TODO: Remplace null par 'new TaClasseDeLabyrinthe()'
+        // We use the Classic map (complex)
+        return new ClassicMapGenerator(spriteStore);
     }
 
     @Override
     public GhostMoveStrategy createGhostMoveStrategy() {
-        // En difficile, les fantômes doivent chasser le joueur.
-        // Utilise ici ta stratégie de "traque" (A* ou suivi de position).
-        // return new TrackingGhostMoveStrategy();
-        return null; // TODO: Remplace null par 'new TaStrategieIntelligente()'
+        // HARD MODE: Ghosts chase the player!
+        return new ChasingGhostMoveStrategy();
     }
 
     @Override
     public IBonus createBonusStrategy() {
-        // En difficile, les bonus sont rares ou donnent moins de points.
-        // return new RareBonusStrategy();
-        return null; // TODO: Remplace null par 'new TaStrategieBonus()'
+        // Returns null because the Game Loop handles creation via BonusFactory
+        return null;
     }
 
     @Override
     public int getInitialGhostSpeed() {
-        // Vitesse élevée pour le mode difficile (par exemple 4 ou 5 pixels par frame)
-        return 4; 
+        // Fast ghosts!
+        return 4;
     }
 
     @Override
     public int getBonusFrequency() {
-        // Fréquence basse (ou intervalle élevé) pour rendre les bonus rares.
-        // Si ton système utilise un intervalle en millisecondes : 10000ms (10s)
-        // Si ton système utilise une probabilité (1 sur X) : 500
-        return 500; 
+        // 500 frames = Very rare bonuses
+        return 500;
     }
 }
