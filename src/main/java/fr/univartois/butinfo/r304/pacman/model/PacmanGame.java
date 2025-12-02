@@ -38,12 +38,14 @@ public final class PacmanGame {
     private int nbGhosts;
     private int nbGums;
 
+
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
     private IPacmanController controller;
     private ILabyrinthe mapGenerator;
     private LevelManager levelManager;
+    private GameElementFactory levelFactory;
 
     public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbGhosts, LevelManager levelManager) {
         this.width = gameWidth;
