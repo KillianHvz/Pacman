@@ -10,8 +10,6 @@ import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import javafx.animation.AnimationTimer;
-import fr.univartois.butinfo.r304.pacman.model.map.MegaPacGum;
-
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.util.Duration;
@@ -45,12 +43,15 @@ public final class PacmanGame {
     private final AnimationTimer animation = new GameAnimation(movingObjects, animatedObjects);
     private IPacmanController controller;
     private ILabyrinthe mapGenerator;
+    private LevelManager levelManager;
 
-    public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbGhosts) {
+    public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbGhosts, LevelManager levelManager) {
         this.width = gameWidth;
         this.height = gameHeight;
         this.spriteStore = spriteStore;
         this.nbGhosts = nbGhosts;
+        this.levelManager = levelManager;
+        this.levelFactory = levelManager.getFactoryLevel(1);
     }
 
     public void setController(IPacmanController controller) {
@@ -78,6 +79,14 @@ public final class PacmanGame {
         this.mapGenerator = mapgenerator;
     }
 
+    public List<IAnimated> getAnimatedObjects() {
+        return animatedObjects;
+    }
+
+    public GameMap getGameMap() {
+        return gameMap;
+    }
+
     private GameMap createMap() {
         int cellSize = spriteStore.getSpriteSize();
         int cellsWidth = width / cellSize;
@@ -90,7 +99,7 @@ public final class PacmanGame {
             case 1 -> mapGenerator = new SimpleBorderMapGenerator(spriteStore); // bordures seulement
             case 2 -> mapGenerator = new ClassicMapGenerator(spriteStore);   // génération aléatoire
             default -> mapGenerator = new MapGenerator(spriteStore);
-        }
+        } // TODO, à changer une fois les classes EasyLevelFactory et HardLevelFactory complétées
 
         GameMap map = mapGenerator.generateMap(cellsHeight, cellsWidth);
         nbGums = map.getEmptyCells().size();
@@ -278,7 +287,7 @@ public final class PacmanGame {
         nbGums--;
         removeAnimated(gum);
         if (nbGums <= 0) {
-            gameOver("YOU WIN!");
+            levelManager.nextLevel();        
         }
     }
 
@@ -298,6 +307,17 @@ public final class PacmanGame {
         }
     }
 
+    /**
+     * Méthode appelée lorsque Pac-Man mange un bonus.
+     * Le bonus est retiré de la liste des objets animés.
+     * 
+     * @param bonus Le bonus qui a été mangé.
+     */
+    public void bonusEaten(Object bonus) {
+        if (bonus instanceof IAnimated animated) {
+            removeAnimated(animated);
+        }
+    }
 
 
     public void playerIsDead() {
