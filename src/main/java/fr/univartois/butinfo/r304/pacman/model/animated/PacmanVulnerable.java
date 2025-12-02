@@ -6,7 +6,7 @@ import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
 public class PacmanVulnerable implements EtatPacman {
-	private static final double DUREE_INVULNERABILITE = 3;
+	private static final double DUREE_INVULNERABILITE = 15;
 	
 	@Override
 	public void collisionAvecFantome(Pacman pacman) {
