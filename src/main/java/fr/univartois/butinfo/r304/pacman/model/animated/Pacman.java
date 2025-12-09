@@ -10,6 +10,7 @@ import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacGommes;
 import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.bonus.IBonus;
 
 
 
@@ -24,6 +25,7 @@ public class Pacman extends AbstractAnimated {
     @Override
     public void onCollisionWith(IAnimated other) {
         collidedWith(other);
+        other.collideWithBonus(this);
     }
 
 
@@ -85,6 +87,12 @@ public class Pacman extends AbstractAnimated {
             }
         }
 
+        // 4) BONUS
+        else if (other.getClass().getSimpleName().toLowerCase().contains("bonus")) {
+            // Appel générique pour tout type de bonus
+            other.collideWithBonus(this);
+        }
+
     }
 
 
@@ -122,6 +130,16 @@ public class Pacman extends AbstractAnimated {
         invincibleUntilMs = System.currentTimeMillis() + durationMs;
     }
 
+    @Override
+    public void collideWithBonus(IBonus bonus) {
+        // 1. On applique l'effet du bonus (vitesse, points, etc.)
+        bonus.applyTo(this);
 
+        // 2. On retire le bonus du jeu (on le "mange")
+        // On vérifie que le bonus est bien un objet animé pour pouvoir le détruire
+        if (bonus instanceof AbstractAnimated animatedBonus) {
+            animatedBonus.onDestruction();
+        }
+    }
 }
 
