@@ -352,14 +352,14 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Pac-Man vulnérable                         |          State              |            |              Léo                                 |
-| Pac-Man invulnérable                       |            State            |            |              Léo                                 |
-| Fantômes vulnérables                       |            State            |            |              Killian                                 |
-| Fantômes fuyants                           |            State            |            |               Enzo                                 |
-| Fantômes presque invulnérables             |             State            |            |              Enzo                                  |
-| Fantômes invulnérables                     |             State            |            |              Enzo                                  |
-| Réutilisation des fantômes existants       |                        |            |                                               |
-| Ajout des méga-gommes                      |                        |            |                       Yeleen                        |
+| Pac-Man vulnérable                         |          State              |      x      |              Léo                                 |
+| Pac-Man invulnérable                       |            State            |      x      |              Léo                                 |
+| Fantômes vulnérables                       |            State            |      x      |              Killian                                 |
+| Fantômes fuyants                           |            State            |      x      |               Enzo                                 |
+| Fantômes presque invulnérables             |             State            |     x       |              Enzo                                  |
+| Fantômes invulnérables                     |             State            |     x       |              Enzo                                  |
+| Réutilisation des fantômes existants       |                        |       x     |                                               |
+| Ajout des méga-gommes                      |                        |       x     |                       Yeleen                        |
 
 ### Jalon n°4 - TP n°6
 
@@ -369,7 +369,7 @@ PacmanController o-- "1" PacmanGame
 | Définition d'une seule instance quand c'est possible |                        |            |                                               |
 | Ajout des bonus (préciser lesquels)                  |                        |            |                                               |
 | Ajout des bonus multiples                            |                        |            |                                               |
-| Gestion des différents niveaux                       |                        |            |                                               |
+| Gestion des différents niveaux                       |          Fabrique abstraite              |      x      |        Yeleen, Enzo                                       |
 
 
 ### Jalon n°5 - TP n°7
