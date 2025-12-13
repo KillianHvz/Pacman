@@ -1,45 +1,47 @@
-/**
- * Ce fichier fait partie du projet projet-2025-2026.
- *
- * (c) 2025 enzo.lebas
- * Tous droits réservés.
- */
-
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
-import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 /**
  * La classe GhostBecomingInvulnerable
+ * État de transition avant de redevenir dangereux.
  *
  * @author enzo.lebas
- *
  * @version 0.1.0
  */
 public class GhostBecomingInvulnerable extends AbstractGhostState {
 
-    private static final long TRANSITION_DURATION = 2000;
-    private long startTime;
+    private static final long TRANSITION_DURATION = 2000; // 2 secondes
 
     @Override
     public void onEnter(Fantomes ghost) {
         String color = ghost.getCouleur().name().toLowerCase();
         ghost.setSprite(ghost.getGame().getSpriteStore().getSprite("ghosts/" + color + "/1"));
+        
         ghost.setBaseSpeed(70.0);
-        startTime = System.currentTimeMillis();
+
+        PauseTransition timer = new PauseTransition(Duration.millis(TRANSITION_DURATION));
+        
+        timer.setOnFinished(e -> {
+            // Une fois le temps écoulé, on redevient officiellement Invulnérable
+            ghost.setState(new GhostInvulnerableState());
+        });
+        
+        timer.play();
     }
 
     @Override
     public void onCollideWithPacman(Fantomes ghost, Pacman pacman) {
-        // Pac-Man peut encore le manger pendant cette période
+        // Pac-Man peut encore le manger pendant cette période de transition
         pacman.getScore().set(pacman.getScore().get() + 200);
+        
+        //Si mangé, il meurt ou fuit 
         ghost.setState(new FleeingGhostState());
     }
+
     @Override
     public void onLeave(Fantomes ghost) {
-        if (System.currentTimeMillis() - startTime > TRANSITION_DURATION) {
-            ghost.setState(new GhostInvulnerableState());
-        }
+    
     }
 }
-
