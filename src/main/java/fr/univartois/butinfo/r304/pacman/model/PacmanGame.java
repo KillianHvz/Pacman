@@ -9,6 +9,7 @@ import fr.univartois.butinfo.r304.pacman.model.map.*;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
+import fr.univartois.butinfo.r304.pacman.model.bonus.Bonus;
 import javafx.animation.AnimationTimer;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
@@ -37,6 +38,7 @@ public final class PacmanGame {
     private Pacman player;
     private int nbGhosts;
     private int nbGums;
+
 
     private final List<IAnimated> movingObjects = new CopyOnWriteArrayList<>();
     private final List<IAnimated> animatedObjects = new CopyOnWriteArrayList<>();
@@ -205,6 +207,30 @@ public final class PacmanGame {
                 addAnimated(gum);
             }
         }
+
+        // Ajout de bonus variés sur la carte
+        for (int i = 0; i < 5; i++) { // Par exemple, 5 bonus
+            List<Cell> empty = gameMap.getEmptyCells();
+            if (empty.isEmpty()) break;
+            Cell cell = empty.get(RANDOM.nextInt(empty.size()));
+            double x = cell.getColumn() * spriteStore.getSpriteSize();
+            double y = cell.getRow() * spriteStore.getSpriteSize();
+            fr.univartois.butinfo.r304.pacman.model.bonus.IBonus bonus = fr.univartois.butinfo.r304.pacman.model.bonus.BonusFactory.createRandomBonus(this, x, y);
+            addAnimated((fr.univartois.butinfo.r304.pacman.model.IAnimated) bonus);
+        }
+
+        // Ajout de tous les bonus présents dans les ressources
+        String[] bonusSprites = {"cherries", "apple", "melon", "bell", "key", "galaxian", "orange", "strawberry"};
+        for (String spriteName : bonusSprites) {
+            List<Cell> empty = gameMap.getEmptyCells();
+            if (empty.isEmpty()) break;
+            Cell cell = empty.get(RANDOM.nextInt(empty.size()));
+            double x = cell.getColumn() * spriteStore.getSpriteSize();
+            double y = cell.getRow() * spriteStore.getSpriteSize();
+            Sprite sprite = spriteStore.getSprite(spriteName);
+            fr.univartois.butinfo.r304.pacman.model.bonus.Bonus bonus = new fr.univartois.butinfo.r304.pacman.model.bonus.Bonus(this, x, y, sprite);
+            addAnimated(bonus);
+        }
     }
 
     private void initStatistics() {
@@ -368,5 +394,5 @@ public final class PacmanGame {
         // Invincibilité pour éviter de mourir instantanément
         player.setInvincibleForMillis(2000);
     }
-
+    
 }

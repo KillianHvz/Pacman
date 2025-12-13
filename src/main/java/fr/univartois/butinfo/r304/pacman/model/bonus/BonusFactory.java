@@ -1,24 +1,14 @@
-
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.view.ISpriteStore; // Utilisation de l'interface
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 /**
- * La classe {@link BonusFactory} fournit une méthode factory pour créer
- * les différents types de bonus de manière centralisée.
- *
- * Cette classe est utile pour générer aléatoirement des bonus dans le jeu
- * ou pour créer des bonus spécifiques selon les besoins.
- *
- * @author Léo Monsterleet
- * @version 0.1.0
+ * La classe BonusFactory crée les bonus et leur associe la bonne image via le SpriteStore.
  */
 public class BonusFactory {
 
-    /**
-     * Types de bonus disponibles.
-     */
     public enum BonusType {
         SPEED,
         SLOW_GHOST,
@@ -28,14 +18,7 @@ public class BonusFactory {
     }
 
     /**
-     * Crée un bonus du type spécifié.
-     *
-     * @param type Le type de bonus à créer.
-     * @param game Le jeu dans lequel le bonus évolue.
-     * @param xPosition La position en x du bonus.
-     * @param yPosition La position en y du bonus.
-     * @param sprite Le sprite représentant le bonus.
-     * @return Un nouveau bonus du type spécifié.
+     * Crée un bonus spécifique (méthode interne ou pour usage direct).
      */
     public static IBonus createBonus(BonusType type, PacmanGame game, 
                                     double xPosition, double yPosition, Sprite sprite) {
@@ -51,48 +34,63 @@ public class BonusFactory {
             case DOOR:
                 return new DoorBonus(game, xPosition, yPosition, sprite);
             default:
-                throw new IllegalArgumentException("Type de bonus inconnu: " + type);
+                throw new IllegalArgumentException("Type de bonus inconnu : " + type);
         }
     }
 
     /**
-     * Crée un bonus aléatoire parmi tous les types disponibles.
-     *
-     * @param game Le jeu dans lequel le bonus évolue.
-     * @param xPosition La position en x du bonus.
-     * @param yPosition La position en y du bonus.
-     * @param sprite Le sprite représentant le bonus.
-     * @return Un nouveau bonus aléatoire.
+     * Crée un bonus aléatoire.
+     * C'est ici qu'on demande au SpriteStore l'image correspondant au pouvoir tiré au sort.
      */
-    public static IBonus createRandomBonus(PacmanGame game, 
-                                          double xPosition, double yPosition, Sprite sprite) {
+    public static IBonus createRandomBonus(PacmanGame game, double xPosition, double yPosition) {
+        // 1. On choisit un type au hasard
         BonusType[] types = BonusType.values();
         BonusType randomType = types[PacmanGame.RANDOM.nextInt(types.length)];
-        return createBonus(randomType, game, xPosition, yPosition, sprite);
+        
+        // 2. On récupère le SpriteStore via l'interface
+        ISpriteStore store = game.getSpriteStore();
+        
+        // 3. On récupère la bonne image grâce aux méthodes ajoutées dans ISpriteStore
+        Sprite correctSprite = getSpriteForType(randomType, store);
+
+        // 4. On crée le bonus
+        return createBonus(randomType, game, xPosition, yPosition, correctSprite);
     }
 
     /**
-     * Crée un super bonus contenant plusieurs bonus.
-     *
-     * @param game Le jeu dans lequel le bonus évolue.
-     * @param xPosition La position en x du bonus.
-     * @param yPosition La position en y du bonus.
-     * @param sprite Le sprite représentant le bonus.
-     * @param types Les types de bonus à inclure dans le super bonus.
-     * @return Un nouveau super bonus.
+     * Crée un Super Bonus (panier garni) représenté par l'Orange.
      */
-    public static IBonus createSuperBonus(PacmanGame game, 
-                                         double xPosition, double yPosition, Sprite sprite,
-                                         BonusType... types) {
+    public static IBonus createSuperBonus(PacmanGame game, double xPosition, double yPosition) {
+        // On utilise l'Orange pour le visuel du Super Bonus
+        Sprite sprite = game.getSpriteStore().getOrangeSprite(); 
+        
         CompositBonus superBonus = new CompositBonus(game, xPosition, yPosition, sprite);
         
-        // Crée des bonus temporaires juste pour récupérer leur configuration
-        // On utilise null comme sprite car on ne les affiche pas individuellement
-        for (BonusType type : types) {
-            IBonus bonus = createBonus(type, game, 0, 0, sprite);
-            superBonus.addBonus(bonus);
-        }
+        // On ajoute quelques bonus à l'intérieur
+        superBonus.addBonus(createRandomBonus(game, 0, 0));
+        superBonus.addBonus(createRandomBonus(game, 0, 0));
+        superBonus.addBonus(createRandomBonus(game, 0, 0));
         
         return superBonus;
+    }
+
+    /**
+     * Associe chaque pouvoir à son image.
+     */
+    private static Sprite getSpriteForType(BonusType type, ISpriteStore store) {
+        switch (type) {
+            case SPEED:
+                return store.getCherrySprite();   // Cerise
+            case SLOW_GHOST:
+                return store.getMelonSprite();    // Melon
+            case SCORE_MULTIPLIER:
+                return store.getAppleSprite();    // Pomme
+            case INVINCIBILITY:
+                return store.getGalaxianSprite(); // Galaxian
+            case DOOR:
+                return store.getKeySprite();      // Clé
+            default:
+                return store.getBellSprite();     // Cloche
+        }
     }
 }

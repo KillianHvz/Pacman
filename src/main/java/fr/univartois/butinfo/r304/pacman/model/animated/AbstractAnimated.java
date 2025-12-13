@@ -18,6 +18,8 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacGommes;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.bonus.Bonus;
+import fr.univartois.butinfo.r304.pacman.model.bonus.IBonus;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
@@ -524,6 +526,7 @@ public abstract class AbstractAnimated implements IAnimated {
     public void collideWithFantomes(Fantomes fantomes) {
         
     }
+    
     /*
      * (non-Javadoc)
     /**
@@ -544,6 +547,34 @@ public abstract class AbstractAnimated implements IAnimated {
 
     public PacmanGame getGame() {
         return game;
+    }
+    
+    public void collideWithBonus(IBonus bonus) {
+		
+	}
+    /**
+     * Récupère la vitesse globale actuelle (en pixels/s).
+     * On additionne les valeurs absolues car une seule est active à la fois.
+     */
+    public double getSpeed() {
+        return Math.abs(horizontalSpeed) + Math.abs(verticalSpeed);
+    }
+
+    /**
+     * Modifie la vitesse de l'objet tout en gardant sa direction actuelle.
+     * @param speed La nouvelle vitesse en pixels/s.
+     */
+    public void setSpeed(double speed) {
+        // Si l'objet bouge horizontalement, on met à jour horizontalSpeed
+        if (horizontalSpeed != 0) {
+            horizontalSpeed = (horizontalSpeed > 0) ? speed : -speed;
+        }
+        // Si l'objet bouge verticalement, on met à jour verticalSpeed
+        else if (verticalSpeed != 0) {
+            verticalSpeed = (verticalSpeed > 0) ? speed : -speed;
+        }
+        // Note : Si l'objet est à l'arrêt, cette méthode simple ne relance pas le mouvement.
+        // C'est suffisant pour le bonus de vitesse qui s'applique quand on bouge déjà.
     }
 
 }
