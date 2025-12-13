@@ -7,6 +7,7 @@ plugins {
     id 'application'
     id 'java'
     id 'org.openjfx.javafxplugin' version '0.1.0'
+    id 'eclipse'
 }
 
 // La version du langage Java utilisée dans le projet.
@@ -29,6 +30,7 @@ dependencies {
 
 // Le nom de la classe contenant la méthode "main".
 application {
+	mainModule = 'fr.univartois.butinfo.r304.pacman'
     mainClass = 'fr.univartois.butinfo.r304.pacman.PacmanApplication'
 }
 
@@ -37,3 +39,10 @@ javafx {
     version = '21.0.1'
     modules = ['javafx.controls', 'javafx.fxml', 'javafx.graphics']
 }
+
+eclipse.classpath.file.whenMerged {
+    entries.findAll { it.properties.kind.equals('lib') }.each {
+        it.entryAttributes['module'] = 'true'
+    }
+}
+
