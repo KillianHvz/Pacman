@@ -14,9 +14,10 @@
  * Tous droits réservés.
  */
 
-package fr.univartois.butinfo.r304.pacman.model;
+package fr.univartois.butinfo.r304.pacman.model.interfaces;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.animated.PacGommes;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.BooleanProperty;

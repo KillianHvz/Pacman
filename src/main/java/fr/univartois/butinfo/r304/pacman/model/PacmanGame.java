@@ -11,15 +11,13 @@ import fr.univartois.butinfo.r304.pacman.model.state.PacmanInvulnerable;
 import fr.univartois.butinfo.r304.pacman.model.state.PacmanVulnerable;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import fr.univartois.butinfo.r304.pacman.controller.IPacmanController;
-// Import des états
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
 import fr.univartois.butinfo.r304.pacman.model.factory.BonusFactory;
 import fr.univartois.butinfo.r304.pacman.model.factory.GameElementFactory;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
-import fr.univartois.butinfo.r304.pacman.model.interfaces.ILabyrinthe;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IPacmanController;
 import javafx.animation.AnimationTimer;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;

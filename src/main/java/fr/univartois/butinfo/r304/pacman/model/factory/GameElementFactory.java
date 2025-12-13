@@ -1,7 +1,7 @@
-package fr.univartois.butinfo.r304.pacman.model;
+package fr.univartois.butinfo.r304.pacman.model.factory;
 
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
-import fr.univartois.butinfo.r304.pacman.model.interfaces.ILabyrinthe;
+import fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe;
 import fr.univartois.butinfo.r304.pacman.model.movesStrategy.GhostMoveStrategy;
 
 /**

@@ -1,6 +1,13 @@
-package fr.univartois.butinfo.r304.pacman.model.bonus;
+package fr.univartois.butinfo.r304.pacman.model.factory;
 
-import fr.univartois.butinfo.r304.pacman.model.IGame;
+import fr.univartois.butinfo.r304.pacman.model.bonus.CompositBonus;
+import fr.univartois.butinfo.r304.pacman.model.bonus.DoorBonus;
+import fr.univartois.butinfo.r304.pacman.model.bonus.InvincibilityBonus;
+import fr.univartois.butinfo.r304.pacman.model.bonus.ScoreMultiplierBonus;
+import fr.univartois.butinfo.r304.pacman.model.bonus.SlowGhostBonus;
+import fr.univartois.butinfo.r304.pacman.model.bonus.SpeedBonus;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore; // Utilisation de l'interface
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import java.util.Random;
