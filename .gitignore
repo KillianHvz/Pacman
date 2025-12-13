@@ -4,6 +4,8 @@
 
 # Fichiers de Gradle.
 !gradle-wrapper.jar
+build
+.gradle
 
 # Fichiers d'Eclipse.
 bin
