@@ -1,14 +1,14 @@
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore; // Utilisation de l'interface
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
-
+import java.util.Random;
 /**
  * La classe BonusFactory crée les bonus et leur associe la bonne image via le SpriteStore.
  */
 public class BonusFactory {
-
+    private static final Random RANDOM = new Random();
     public enum BonusType {
         SPEED,
         SLOW_GHOST,
@@ -20,7 +20,7 @@ public class BonusFactory {
     /**
      * Crée un bonus spécifique (méthode interne ou pour usage direct).
      */
-    public static IBonus createBonus(BonusType type, PacmanGame game, 
+    public static IBonus createBonus(BonusType type, IGame game, 
                                     double xPosition, double yPosition, Sprite sprite) {
         switch (type) {
             case SPEED:
@@ -42,25 +42,26 @@ public class BonusFactory {
      * Crée un bonus aléatoire.
      * C'est ici qu'on demande au SpriteStore l'image correspondant au pouvoir tiré au sort.
      */
-    public static IBonus createRandomBonus(PacmanGame game, double xPosition, double yPosition) {
-        // 1. On choisit un type au hasard
+    public static IBonus createRandomBonus(IGame game, double xPosition, double yPosition) {
+        // 1. On choisit un type au hasard en utilisant notre RANDOM local
         BonusType[] types = BonusType.values();
-        BonusType randomType = types[PacmanGame.RANDOM.nextInt(types.length)];
+        
+        // CORRECTION ICI : On utilise le RANDOM défini en haut de cette classe
+        BonusType randomType = types[RANDOM.nextInt(types.length)];
         
         // 2. On récupère le SpriteStore via l'interface
         ISpriteStore store = game.getSpriteStore();
         
-        // 3. On récupère la bonne image grâce aux méthodes ajoutées dans ISpriteStore
+        // 3. On récupère la bonne image
         Sprite correctSprite = getSpriteForType(randomType, store);
 
         // 4. On crée le bonus
         return createBonus(randomType, game, xPosition, yPosition, correctSprite);
     }
-
     /**
      * Crée un Super Bonus (panier garni) représenté par l'Orange.
      */
-    public static IBonus createSuperBonus(PacmanGame game, double xPosition, double yPosition) {
+    public static IBonus createSuperBonus(IGame game, double xPosition, double yPosition) {
         // On utilise l'Orange pour le visuel du Super Bonus
         Sprite sprite = game.getSpriteStore().getOrangeSprite(); 
         
