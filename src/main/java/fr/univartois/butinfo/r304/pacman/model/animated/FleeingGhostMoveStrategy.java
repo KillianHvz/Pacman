@@ -1,6 +1,6 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 
 /**
  * Stratégie : le fantôme "fuit" Pac-Man en s'éloignant de lui sur l'axe dominant.
@@ -16,7 +16,7 @@ public class FleeingGhostMoveStrategy implements GhostMoveStrategy {
         ghost.superStep(duree);
 
         // Récupère la référence au joueur via le jeu
-        Pacman player = ghost.getGame().getPlayer();
+        IAnimated player = ghost.getGame().getPlayer();
         if (player == null) return false;
 
         // Coordonnées du fantôme et du joueur
