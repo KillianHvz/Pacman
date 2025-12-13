@@ -52,7 +52,7 @@ public class DoorBonus extends AbstractBonus {
         Wall originalWall = targetCell.getWall();
         targetCell.wallProperty().set(null);
 
-        targetCell.imageProperty().unbind();
+        targetCell.imageProperty().unbind(); // coupe le lien avec le sprite de base
         targetCell.imageProperty().set(null); 
 
         // PROGRAMMER LA FERMETURE 

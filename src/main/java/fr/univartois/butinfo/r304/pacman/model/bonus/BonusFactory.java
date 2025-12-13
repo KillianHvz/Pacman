@@ -46,7 +46,7 @@ public class BonusFactory {
         // 1. On choisit un type au hasard en utilisant notre RANDOM local
         BonusType[] types = BonusType.values();
         
-        // CORRECTION ICI : On utilise le RANDOM défini en haut de cette classe
+        // On utilise le RANDOM défini en haut de cette classe
         BonusType randomType = types[RANDOM.nextInt(types.length)];
         
         // 2. On récupère le SpriteStore via l'interface
