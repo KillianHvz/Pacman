@@ -1,90 +1,74 @@
-
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.IGame;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.map.Wall;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 /**
- * La classe {@link DoorBonus} représente un bonus permettant d'ouvrir une porte
- * dans un mur du labyrinthe pendant une courte durée.
- * Cette porte offre une route d'échappage temporaire pour Pac-Man.
- *
- * @author Léo Monsterleet
- * @version 0.1.0
+ * La classe {@link DoorBonus} ouvre une porte temporaire sans modifier la classe Cell.
  */
 public class DoorBonus extends AbstractBonus {
 
-    /**
-     * La durée du bonus en millisecondes (3 secondes).
-     * Pendant cette durée, la porte reste ouverte.
-     */
     private static final long DURATION = 3000L;
+    private static final Random RANDOM = new Random();
 
-    /**
-     * Crée un nouveau bonus de porte.
-     *
-     * @param game Le jeu dans lequel le bonus évolue.
-     * @param xPosition La position en x du bonus.
-     * @param yPosition La position en y du bonus.
-     * @param sprite Le sprite représentant le bonus.
-     */
     public DoorBonus(IGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 
-    /**
-     * Applique le bonus de porte à Pac-Man.
-     * Cette implémentation crée une ouverture temporaire dans le mur.
-     *
-     * @param pacman Le Pac-Man qui reçoit le bonus.
-     */
     @Override
-    public void applyTo(Pacman pacman) {
-        // Récupère la carte du jeu
+    public void applyTo(IAnimated pacman) {
         GameMap gameMap = game.getGameMap();
-        
         if (gameMap != null) {
-            // Crée une porte en supprimant temporairement un mur aléatoire
             createTemporaryDoor(gameMap);
         }
     }
 
-    /**
-     * Crée une porte temporaire dans le labyrinthe.
-     * Cette méthode sélectionne un mur aléatoire et le retire du jeu
-     * pendant la durée du bonus.
-     *
-     * @param gameMap La carte du jeu.
-     */
     private void createTemporaryDoor(GameMap gameMap) {
-        // Implémentation simple : cette fonction est un placeholder pour la logique réelle
-        // Une implémentation complète nécessiterait de modifier la structure de GameMap
-        // pour permettre le retrait/ajout temporaire de murs
-        
-        // Pour une implémentation réelle, on pourrait :
-        // 1. Récupérer une liste de murs disponibles
-        // 2. Sélectionner un mur aléatoire
-        // 3. Le marquer comme "invisible" pour DURATION ms
-        // 4. Restaurer le mur après la durée
+        // Lister tous les murs
+        List<Cell> wallCells = new ArrayList<>();
+        for (int row = 0; row < gameMap.getHeight(); row++) {
+            for (int col = 0; col < gameMap.getWidth(); col++) {
+                Cell cell = gameMap.getAt(row, col);
+                if (cell.getWall() != null) {
+                    wallCells.add(cell);
+                }
+            }
+        }
+
+        if (wallCells.isEmpty()) return;
+
+        // Choisir un mur au hasard
+        Cell targetCell = wallCells.get(RANDOM.nextInt(wallCells.size()));
+        Wall originalWall = targetCell.getWall();
+        targetCell.wallProperty().set(null);
+
+        targetCell.imageProperty().unbind();
+        targetCell.imageProperty().set(null); 
+
+        // PROGRAMMER LA FERMETURE 
+        PauseTransition wait = new PauseTransition(Duration.millis(DURATION));
+        wait.setOnFinished(e -> {
+           
+            targetCell.replaceBy(new Cell(originalWall)); 
+        });
+        wait.play();
     }
 
-    /**
-     * Retourne la durée du bonus.
-     *
-     * @return La durée du bonus en millisecondes.
-     */
     @Override
     public long getDuration() {
         return DURATION;
     }
 
-    /**
-     * Retourne le nom du bonus.
-     *
-     * @return Le nom du bonus.
-     */
     @Override
     public String getBonusName() {
         return "Door Opening";
