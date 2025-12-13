@@ -3,6 +3,7 @@ package fr.univartois.butinfo.r304.pacman.model;
 import fr.univartois.butinfo.r304.pacman.model.factory.EasyLevelFactory;
 import fr.univartois.butinfo.r304.pacman.model.factory.GameElementFactory;
 import fr.univartois.butinfo.r304.pacman.model.factory.HardLevelFactory;
+import fr.univartois.butinfo.r304.pacman.model.factory.MediumLevelFactory;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 
 /**
@@ -30,7 +31,8 @@ public class LevelManager {
     public GameElementFactory getFactoryLevel(int level) {
         return switch (level) {
             case 1 -> new EasyLevelFactory(spriteStore);
-            case 2 -> new HardLevelFactory(spriteStore); 
+            case 2 -> new MediumLevelFactory(spriteStore); 
+            case 3 -> new HardLevelFactory(spriteStore); // À partir du niveau 3, c'est difficile 
             default -> new HardLevelFactory(spriteStore); // À partir du niveau 3, c'est difficile 
         };
     }

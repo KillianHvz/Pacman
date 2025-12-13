@@ -62,4 +62,9 @@ public class Pacman extends AbstractAnimated {
     public void setInvincibleForMillis(long durationMs) {
         invincibleUntilMs = System.currentTimeMillis() + durationMs;
     }
+
+    @Override
+    public void collideWithPacGommes(PacGommes gum) {
+        gum.collideWithPacman(this);
+    }
 }

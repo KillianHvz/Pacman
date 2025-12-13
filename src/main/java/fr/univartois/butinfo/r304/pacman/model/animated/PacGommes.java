@@ -29,7 +29,7 @@ public class PacGommes extends AbstractAnimated {
     *
     * @author Lebas Enzo
     */
-   public void collideWithPacMan(Pacman pacman){
+   public void collideWithPacman(Pacman pacman){
         if(!isDestroyed()){
             setDestroyed(true); //Le pac-gomme disparait
             game.pacGumEaten(this); //methode dans la classe PacmanGame, signale au jeu qu'elle a été mangée 
