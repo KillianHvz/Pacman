@@ -17,7 +17,7 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacGommes;
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.model.bonus.Bonus;
 import fr.univartois.butinfo.r304.pacman.model.bonus.IBonus;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
@@ -48,7 +48,7 @@ public abstract class AbstractAnimated implements IAnimated {
     /**
      * Le jeu dans lequel cet objet animé évolue.
      */
-    protected final PacmanGame game;
+    protected final IGame game;
 
     /**
      * La position en x de cet objet animé.
@@ -98,7 +98,7 @@ public abstract class AbstractAnimated implements IAnimated {
      * @param yPosition La position en y initiale de l'objet animé.
      * @param sprite L'instance de {@link Sprite} représentant l'objet animé.
      */
-    protected AbstractAnimated(PacmanGame game, double xPosition,
+    protected AbstractAnimated(IGame game, double xPosition,
             double yPosition, Sprite sprite) {
         this.game = game;
         this.xPosition = new SimpleDoubleProperty(xPosition);
@@ -545,7 +545,7 @@ public abstract class AbstractAnimated implements IAnimated {
         
     }
 
-    public PacmanGame getGame() {
+    public IGame getGame() {
         return game;
     }
     
