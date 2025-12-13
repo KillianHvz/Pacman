@@ -1,6 +1,7 @@
 
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
@@ -65,10 +66,10 @@ public class CompositBonus extends AbstractBonus {
      * @param pacman Le Pac-Man qui reçoit les bonus.
      */
     @Override
-    public void applyTo(Pacman pacman) {
+    public void applyTo(IAnimated animated) {
         // Applique chaque bonus contenu
         for (IBonus bonus : bonuses) {
-            bonus.applyTo(pacman);
+            bonus.applyTo(animated);
         }
     }
 

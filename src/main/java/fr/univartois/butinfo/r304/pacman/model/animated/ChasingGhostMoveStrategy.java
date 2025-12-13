@@ -1,6 +1,6 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 
 /**
  * Stratégie : le fantôme "chasse" Pac-Man en suivant sa direction.
@@ -15,7 +15,7 @@ public class ChasingGhostMoveStrategy implements GhostMoveStrategy {
         ghost.superStep(duree);
 
         // Récupère le joueur
-        Pacman player = ghost.getGame().getPlayer();
+        IAnimated player = ghost.getGame().getPlayer();
         if (player == null) return false;
 
         double ghostX = ghost.getX();
