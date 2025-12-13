@@ -1,7 +1,5 @@
 
-package fr.univartois.butinfo.r304.pacman.model.bonus;
-
-import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+package fr.univartois.butinfo.r304.pacman.model.interfaces;
 
 /**
  * L'interface {@link IBonus} définit le contrat pour tous les bonus que Pac-Man peut 

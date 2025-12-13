@@ -1,9 +1,8 @@
 package fr.univartois.butinfo.r304.pacman.model.state;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.EtatPacman;
-import fr.univartois.butinfo.r304.pacman.controller.IPacmanController;
 import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IPacmanController;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
