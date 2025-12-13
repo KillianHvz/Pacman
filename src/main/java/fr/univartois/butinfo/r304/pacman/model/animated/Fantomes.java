@@ -1,11 +1,9 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
-import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import fr.univartois.butinfo.r304.pacman.model.map.Wall;
 
 public class Fantomes extends AbstractAnimated {
     private final double spawnX;
