@@ -4,20 +4,25 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-// import fr.univartois.butinfo.r304.pacman.model.bonus.PacGommes; // Si besoin selon ton package
-import fr.univartois.butinfo.r304.pacman.model.map.*;
-import fr.univartois.butinfo.r304.pacman.model.state.GhostVulnerableState;
-import fr.univartois.butinfo.r304.pacman.model.state.PacmanInvulnerable;
-import fr.univartois.butinfo.r304.pacman.model.state.PacmanVulnerable;
-import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
-import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import fr.univartois.butinfo.r304.pacman.model.animated.*;
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.animated.MegaPacGum;
+import fr.univartois.butinfo.r304.pacman.model.animated.PacGommes;
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.factory.BonusFactory;
 import fr.univartois.butinfo.r304.pacman.model.factory.GameElementFactory;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IPacmanController;
+// import fr.univartois.butinfo.r304.pacman.model.bonus.PacGommes; // Si besoin selon ton package
+import fr.univartois.butinfo.r304.pacman.model.map.Cell;
+import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe;
+import fr.univartois.butinfo.r304.pacman.model.state.GhostVulnerableState;
+import fr.univartois.butinfo.r304.pacman.model.state.PacmanInvulnerable;
+import fr.univartois.butinfo.r304.pacman.model.state.PacmanVulnerable;
+import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
+import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.animation.AnimationTimer;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;

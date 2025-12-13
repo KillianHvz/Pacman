@@ -15,7 +15,6 @@
  */
 
 package fr.univartois.butinfo.r304.pacman.model.animated;
-import fr.univartois.butinfo.r304.pacman.model.bonus.Bonus;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
