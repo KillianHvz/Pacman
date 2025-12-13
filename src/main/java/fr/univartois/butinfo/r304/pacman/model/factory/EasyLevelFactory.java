@@ -1,13 +1,13 @@
-package fr.univartois.butinfo.r304.pacman.model;
+package fr.univartois.butinfo.r304.pacman.model.factory;
 
-import fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe;
 import fr.univartois.butinfo.r304.pacman.model.map.SimpleBorderMapGenerator; // On utilise ta map "vide" (facile)
+import fr.univartois.butinfo.r304.pacman.model.movesStrategy.GhostMoveStrategy;
+import fr.univartois.butinfo.r304.pacman.model.movesStrategy.RandomGhostMoveStrategy;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.*;
-
-
-import fr.univartois.butinfo.r304.pacman.model.bonus.IBonus; 
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.ILabyrinthe; 
 
 public class EasyLevelFactory implements GameElementFactory {
 

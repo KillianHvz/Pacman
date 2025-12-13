@@ -1,7 +1,8 @@
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
-import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public class Bonus extends AbstractBonus {
@@ -11,9 +12,11 @@ public class Bonus extends AbstractBonus {
     }
 
     @Override
-    public void applyTo(Pacman pacman) {
-        // Exemple d'effet : augmente le score
-        pacman.getScore().set(pacman.getScore().get() + 100);
+    public void applyTo(IAnimated player) {
+        if (player instanceof Pacman pacman) {
+            // Ici, 'pacman' est typé comme Pacman
+            pacman.getScore().set(pacman.getScore().get() + 100);
+        }
     }
 
     @Override

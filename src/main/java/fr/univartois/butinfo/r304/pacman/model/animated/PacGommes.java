@@ -1,8 +1,7 @@
-package fr.univartois.butinfo.r304.pacman.model;
+package fr.univartois.butinfo.r304.pacman.model.animated;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
-import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 /**

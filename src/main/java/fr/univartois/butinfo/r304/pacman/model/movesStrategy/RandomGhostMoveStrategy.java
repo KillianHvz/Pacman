@@ -1,6 +1,8 @@
-package fr.univartois.butinfo.r304.pacman.model.animated;
+package fr.univartois.butinfo.r304.pacman.model.movesStrategy;
 
 import java.util.Random;
+
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
 
 /**
  * Mouvement aléatoire des fantomes.

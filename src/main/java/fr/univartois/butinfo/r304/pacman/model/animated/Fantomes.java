@@ -1,8 +1,11 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 import java.util.concurrent.ThreadLocalRandom;
 
-import fr.univartois.butinfo.r304.pacman.model.IAnimated;
-import fr.univartois.butinfo.r304.pacman.model.IGame;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
+import fr.univartois.butinfo.r304.pacman.model.movesStrategy.GhostMoveStrategy;
+import fr.univartois.butinfo.r304.pacman.model.movesStrategy.RandomGhostMoveStrategy;
+import fr.univartois.butinfo.r304.pacman.model.state.GhostState;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public class Fantomes extends AbstractAnimated {

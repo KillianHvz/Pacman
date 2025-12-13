@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.r304.pacman.model;
+package fr.univartois.butinfo.r304.pacman.model.interfaces;
 
 import java.util.List;
 

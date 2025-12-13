@@ -1,5 +1,8 @@
 package fr.univartois.butinfo.r304.pacman.model;
 
+import fr.univartois.butinfo.r304.pacman.model.factory.EasyLevelFactory;
+import fr.univartois.butinfo.r304.pacman.model.factory.GameElementFactory;
+import fr.univartois.butinfo.r304.pacman.model.factory.HardLevelFactory;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 
 /**

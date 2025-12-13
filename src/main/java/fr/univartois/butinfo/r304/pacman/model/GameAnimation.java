@@ -14,10 +14,11 @@
  * Tous droits réservés.
  */
 
-package fr.univartois.butinfo.r304.pacman.model;
+package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import java.util.List;
 
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
 import javafx.animation.AnimationTimer;
 
 /**

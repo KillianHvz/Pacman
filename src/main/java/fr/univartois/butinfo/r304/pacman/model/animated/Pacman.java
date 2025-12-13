@@ -2,10 +2,12 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
-import fr.univartois.butinfo.r304.pacman.model.IGame;
-import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import fr.univartois.butinfo.r304.pacman.model.bonus.IBonus; 
+import fr.univartois.butinfo.r304.pacman.model.state.EtatPacman;
+import fr.univartois.butinfo.r304.pacman.model.state.PacmanVulnerable; 
 
 public class Pacman extends AbstractAnimated {
 

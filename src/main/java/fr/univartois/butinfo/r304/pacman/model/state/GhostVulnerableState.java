@@ -1,5 +1,8 @@
-package fr.univartois.butinfo.r304.pacman.model.animated;
+package fr.univartois.butinfo.r304.pacman.model.state;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.movesStrategy.FleeingGhostMoveStrategy;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;

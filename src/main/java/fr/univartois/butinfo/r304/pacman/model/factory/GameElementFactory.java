@@ -1,8 +1,8 @@
 package fr.univartois.butinfo.r304.pacman.model;
 
-import fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe;
-import fr.univartois.butinfo.r304.pacman.model.animated.GhostMoveStrategy;
-import fr.univartois.butinfo.r304.pacman.model.bonus.IBonus;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.ILabyrinthe;
+import fr.univartois.butinfo.r304.pacman.model.movesStrategy.GhostMoveStrategy;
 
 /**
  * Patron de conception : Fabrique Abstraite.
@@ -14,7 +14,7 @@ public interface GameElementFactory {
      * Crée le générateur de carte pour le niveau courant.
      * @return L'interface ILabyrinthe, le contrat que tous les générateurs doivent respecter.
      */
-    ILabyrinthe createLabyrinthGenerator(); // <-- LE NOM DE LA MÉTHODE CORRECTE
+    ILabyrinthe createLabyrinthGenerator(); 
 
     /**
      * Crée la stratégie de déplacement des fantômes pour le niveau courant.

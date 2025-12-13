@@ -1,6 +1,7 @@
-package fr.univartois.butinfo.r304.pacman.model.animated;
+package fr.univartois.butinfo.r304.pacman.model.movesStrategy;
 
-import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
 
 /**
  * Stratégie : le fantôme "chasse" Pac-Man en suivant sa direction.
