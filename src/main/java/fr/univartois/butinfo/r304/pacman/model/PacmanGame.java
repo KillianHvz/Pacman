@@ -297,6 +297,7 @@ public final class PacmanGame implements IGame {
             resetRound();
         } else {
             gameOver("GAME OVER");
+            controller.reset();
         }
     }
     
