@@ -4,7 +4,7 @@ import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
 import fr.univartois.butinfo.r304.pacman.model.map.ILabyrinthe;
 import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
 import fr.univartois.butinfo.r304.pacman.model.movesStrategy.GhostMoveStrategy;
-import fr.univartois.butinfo.r304.pacman.model.movesStrategy.RandomGhostMoveStrategy;
+import fr.univartois.butinfo.r304.pacman.model.movesStrategy.ChasingGhostMoveStrategy;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 
 public class HardLevelFactory implements GameElementFactory {
@@ -23,7 +23,7 @@ public class HardLevelFactory implements GameElementFactory {
 
     @Override
     public GhostMoveStrategy createGhostMoveStrategy() {
-        return new RandomGhostMoveStrategy(); 
+        return new ChasingGhostMoveStrategy(); 
     }
 
     @Override

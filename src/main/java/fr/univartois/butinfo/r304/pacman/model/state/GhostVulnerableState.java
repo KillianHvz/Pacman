@@ -9,30 +9,27 @@ import javafx.util.Duration;
 
 public class GhostVulnerableState extends AbstractGhostState {
 
-    // On reste bleu fixe pendant 7 secondes
-    private static final long VULNERABLE_DURATION = 7000; 
+    private static final long VULNERABLE_DURATION = 7000; // 7 secondes
+    private PauseTransition timer; // On garde une référence au timer
 
     @Override
     public void onEnter(Fantomes ghost) {
         ghost.setVulnerable(true);
-        ghost.setBaseSpeed(55.0);
-        ghost.setMoveStrategy(new FleeingGhostMoveStrategy());
+        ghost.setMoveStrategy(new FleeingGhostMoveStrategy()); // Il fuit
 
-        // Changement de Sprite (Bleu / Afraid)
+        // Changement de Sprite (Bleu)
         Sprite sprite = ghost.getGame().getSpriteStore().getSprite("ghosts/afraid/1");
+        sprite.setWidth(ghost.getSprite().getWidth());
+        sprite.setHeight(ghost.getSprite().getHeight());
         ghost.setSprite(sprite);
 
-        // Réduction de la taille
-        int cellSize = ghost.getGame().getSpriteStore().getSpriteSize();
-        sprite.setWidth((int) (cellSize * 0.6));
-        sprite.setHeight((int) (cellSize * 0.6));
-
-        //Timer de transition
-        PauseTransition timer = new PauseTransition(Duration.millis(VULNERABLE_DURATION));
+        // --- LE TIMER ---
+        timer = new PauseTransition(Duration.millis(VULNERABLE_DURATION));
         timer.setOnFinished(e -> {
-            // Si le fantôme n'a pas été mangé entre temps
+            // Si le fantôme est toujours vivant à la fin du chrono
             if (!ghost.isDestroyed()) {
-                ghost.setState(new GhostBecomingInvulnerable());
+                // On repasse directement en mode Normal pour éviter les bugs
+                ghost.setState(new GhostInvulnerableState()); 
             }
         });
         timer.play();
@@ -40,22 +37,30 @@ public class GhostVulnerableState extends AbstractGhostState {
 
     @Override
     public void onCollideWithPacman(Fantomes ghost, Pacman pacman) {
-        //Score
+        if (timer != null) timer.stop();
+
+        // Score
         pacman.getScore().set(pacman.getScore().get() + 200);
 
-        //Le fantôme est mangé
-        ghost.setDestroyed(true);
-        ghost.getGame().removeAnimated(ghost); 
+        // Mort du fantôme
+        ghost.setDestroyed(true); // Il est mort
+        ghost.getGame().removeAnimated(ghost); // On l'enlève de l'écran
 
-        // Timer avant réapparition (Respawn)
-        PauseTransition respawnTimer = new PauseTransition(Duration.seconds(3));
+        PauseTransition respawnTimer = new PauseTransition(Duration.seconds(2));
         respawnTimer.setOnFinished(e -> {
             ghost.respawn(); 
-            // On le rajoute dans le jeu
+            
+            // On le remet dans le jeu
             ghost.getGame().addAnimated(ghost);
-            // On le force en état normal
+            
             ghost.setState(new GhostInvulnerableState());
         });
         respawnTimer.play();
+    }
+
+    @Override
+    public void onLeave(Fantomes ghost) {
+        if (timer != null) timer.stop();
+        ghost.setVulnerable(false); 
     }
 }

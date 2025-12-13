@@ -9,8 +9,8 @@ import fr.univartois.butinfo.r304.pacman.model.state.GhostState;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public class Fantomes extends AbstractAnimated {
-    private final double spawnX;
-    private final double spawnY;
+    private  double spawnX;
+    private  double spawnY;
 	public enum Couleurs{
 		ROUGE,ROSE,BLEU,ORANGE;
 	}
@@ -29,7 +29,11 @@ public class Fantomes extends AbstractAnimated {
 	    this.spawnY = yPosition;
 		chooseRandomDirection();
 	}
-	
+	public void setSpawnPoint(double x, double y) {
+    	this.spawnX = x;
+    	this.spawnY = y;
+	}
+
 	public Couleurs getCouleur() {
 		return couleur;
 	}
@@ -131,6 +135,7 @@ public class Fantomes extends AbstractAnimated {
 		};
 	}
 	public void respawn() {
+		this.setDestroyed(false);
 	    // Retourne au point de spawn
 	    setX(spawnX);
 	    setY(spawnY);
@@ -148,5 +153,11 @@ public class Fantomes extends AbstractAnimated {
 	    // Redonne une direction aléatoire
 	    chooseRandomDirection();
 	}
+	@Override
+    public void collideWithPacman(Pacman pacman) {
+        if (state != null) {
+            state.onCollideWithPacman(this, pacman);
+        }
+    }
 
 }

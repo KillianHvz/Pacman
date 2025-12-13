@@ -18,15 +18,17 @@ import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.model.interfaces.IPacmanController;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.animation.AnimationTimer;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
 public final class PacmanGame implements IGame {
-
+    private final IntegerProperty levelProperty = new SimpleIntegerProperty(1); 
     public static final Random RANDOM = new Random();
     public static final int DEFAULT_SPEED = 150; 
-    private static final double MEGA_GUM_PROBABILITY = 0.10;
+    private static final double MEGA_GUM_PROBABILITY = 0.01;
 
     private final int width;
     private final int height;
@@ -126,6 +128,8 @@ public final class PacmanGame implements IGame {
             addAnimated(ghost);
             addMoving(ghost); // Les fantômes bougent
             spawnAnimated(ghost);
+
+            ghost.setSpawnPoint(ghost.getX(), ghost.getY());
         }
 
         // 3. Gommes
@@ -252,6 +256,7 @@ public final class PacmanGame implements IGame {
     public void pacGumEaten(IAnimated gum) {
         nbGums--;
         removeAnimated(gum);
+        player.getScore().set(player.getScore().get() + 10);
         if (nbGums <= 0) {
             startNextLevel();
         }
@@ -259,8 +264,12 @@ public final class PacmanGame implements IGame {
 
     private void startNextLevel() {
         animation.stop();
+        controller.reset();
         this.levelFactory = levelManager.nextLevel();
-        start();
+        int newLevel = levelManager.getLevel();
+        levelProperty.set(newLevel);
+
+        controller.gameOver("LEVEL " + newLevel + "\nPREPARE TO PLAY!");
     }
 
     @Override

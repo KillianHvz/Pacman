@@ -35,11 +35,18 @@ public class GhostBecomingInvulnerable extends AbstractGhostState {
 
     @Override
     public void onCollideWithPacman(Fantomes ghost, Pacman pacman) {
-        // Pac-Man peut encore le manger pendant cette période de transition
         pacman.getScore().set(pacman.getScore().get() + 200);
-        
-        //Si mangé, il meurt ou fuit 
-        ghost.setState(new FleeingGhostState());
+
+        ghost.setDestroyed(true);
+        ghost.getGame().removeAnimated(ghost);
+
+        PauseTransition respawnTimer = new PauseTransition(Duration.seconds(3));
+        respawnTimer.setOnFinished(e -> {
+            ghost.respawn();
+            ghost.getGame().addAnimated(ghost);
+            ghost.setState(new GhostInvulnerableState());
+        });
+        respawnTimer.play();
     }
 
     @Override
