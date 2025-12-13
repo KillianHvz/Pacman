@@ -24,7 +24,7 @@ public class SlowGhostBonus extends AbstractBonus {
             if (animated instanceof Fantomes ghost) {
                 ghost.setBaseSpeed(SLOW_SPEED);
                 
-                scheduleRevertion(() -> {
+                Revertion(() -> {
                     if (!ghost.isDestroyed()) {
                         ghost.setBaseSpeed(NORMAL_SPEED);
                     }
@@ -33,7 +33,7 @@ public class SlowGhostBonus extends AbstractBonus {
         }
     }
 
-    private void scheduleRevertion(Runnable action) {
+    private void Revertion(Runnable action) {
         PauseTransition pause = new PauseTransition(Duration.millis(DURATION));
         pause.setOnFinished(e -> action.run());
         pause.play();
