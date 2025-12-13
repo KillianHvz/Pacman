@@ -19,3 +19,5 @@ bin
 
 # Divers.
 .DS_Store
+/.gradle/
+/build/
