@@ -1,7 +1,7 @@
 
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 
 /**
  * L'interface {@link IBonus} définit le contrat pour tous les bonus que Pac-Man peut 
@@ -17,7 +17,7 @@ public interface IBonus {
      *
      * @param pacman Le Pac-Man qui reçoit le bonus.
      */
-    void applyTo(Pacman pacman);
+    void applyTo(IAnimated pacman);
 
     /**
      * Retourne la durée du bonus en millisecondes.
