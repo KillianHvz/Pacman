@@ -1,14 +1,16 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
-import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
-import fr.univartois.butinfo.r304.pacman.model.IAnimated;
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
+import fr.univartois.butinfo.r304.pacman.model.movesStrategy.GhostMoveStrategy;
+import fr.univartois.butinfo.r304.pacman.model.movesStrategy.RandomGhostMoveStrategy;
+import fr.univartois.butinfo.r304.pacman.model.state.GhostState;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import fr.univartois.butinfo.r304.pacman.model.map.Wall;
 
 public class Fantomes extends AbstractAnimated {
-	
+    private final double spawnX;
+    private final double spawnY;
 	public enum Couleurs{
 		ROUGE,ROSE,BLEU,ORANGE;
 	}
@@ -20,9 +22,11 @@ public class Fantomes extends AbstractAnimated {
     private GhostMoveStrategy moveStrategy = new RandomGhostMoveStrategy();
 	private boolean vulnerable = false;
 	
-	public Fantomes(PacmanGame game, double xPosition, double yPosition, Sprite sprite, Couleurs couleur) {
+	public Fantomes(IGame game, double xPosition, double yPosition, Sprite sprite, Couleurs couleur) {
 		super(game, xPosition, yPosition, sprite);
 		this.couleur = couleur;
+	    this.spawnX = xPosition;
+	    this.spawnY = yPosition;
 		chooseRandomDirection();
 	}
 	
@@ -125,6 +129,24 @@ public class Fantomes extends AbstractAnimated {
 			case BLEU  -> "blue";
 			case ORANGE -> "orange";
 		};
+	}
+	public void respawn() {
+	    // Retourne au point de spawn
+	    setX(spawnX);
+	    setY(spawnY);
+
+	    // Reprend son état normal
+	    setVulnerable(false);
+
+	    Sprite normalSprite = game.getSpriteStore()
+	            .getSprite("ghosts/" + getSpriteColorName() + "/1");
+	    setSprite(normalSprite);
+
+	    setBaseSpeed(50.0);
+	    setMoveStrategy(new RandomGhostMoveStrategy());
+
+	    // Redonne une direction aléatoire
+	    chooseRandomDirection();
 	}
 
 }

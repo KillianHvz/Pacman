@@ -14,8 +14,10 @@
  * Tous droits réservés.
  */
 
-package fr.univartois.butinfo.r304.pacman.model;
+package fr.univartois.butinfo.r304.pacman.controller;
 
+import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import javafx.beans.binding.IntegerExpression;
 

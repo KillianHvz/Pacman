@@ -1,9 +1,7 @@
-package fr.univartois.butinfo.r304.pacman.model.map;
+package fr.univartois.butinfo.r304.pacman.model.animated;
 
-import fr.univartois.butinfo.r304.pacman.model.IAnimated;
-import fr.univartois.butinfo.r304.pacman.model.PacGommes;
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 /**
@@ -23,7 +21,7 @@ public class MegaPacGum extends PacGommes {
      * @param yPosition La position Y (en pixels).
      * @param sprite Le sprite affiché pour cette méga-gomme.
      */
-    public MegaPacGum(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public MegaPacGum(IGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 

@@ -3,9 +3,8 @@ package fr.univartois.butinfo.r304.pacman;
 import java.io.IOException;
 
 import fr.univartois.butinfo.r304.pacman.controller.PacmanController;
+import fr.univartois.butinfo.r304.pacman.model.LevelManager;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.map.MapGenerator;
-import fr.univartois.butinfo.r304.pacman.model.map.SimpleBorderMapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -15,7 +14,6 @@ import javafx.stage.Stage;
 
 /**
  * Lance l'application Pac-Man JavaFX.
- *
  */
 public final class PacmanApplication extends Application {
 
@@ -30,16 +28,17 @@ public final class PacmanApplication extends Application {
         PacmanController controller = fxmlLoader.getController();
         controller.setStage(stage);
 
-        PacmanGame game = new PacmanGame(GAME_WIDTH, GAME_HEIGHT, SpriteStore.getInstance(), NB_GHOSTS);
+        LevelManager levelManager = new LevelManager(SpriteStore.getInstance());
+
+        PacmanGame game = new PacmanGame(GAME_WIDTH, GAME_HEIGHT, SpriteStore.getInstance(), NB_GHOSTS, levelManager);
+        
+        // 4. Liaisons MVC
         controller.setGame(game);
         game.setController(controller);
 
-        // Choix du générateur de labyrinthe (change selon le test)
-        game.setMapGenerator(new MapGenerator(game.getSpriteStore()));
-        // game.setMapGenerator(new SimpleBorderMapGenerator(game.getSpriteStore()));
-
         game.prepare();
 
+        // 6. Affichage
         Scene scene = new Scene(viewContent, GAME_WIDTH, GAME_HEIGHT);
         stage.setScene(scene);
         stage.setTitle("PacmanFX");

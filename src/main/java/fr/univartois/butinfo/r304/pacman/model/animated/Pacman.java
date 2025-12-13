@@ -1,93 +1,46 @@
 package fr.univartois.butinfo.r304.pacman.model.animated;
 
-
-import fr.univartois.butinfo.r304.pacman.model.map.MegaPacGum;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
-import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.IAnimated;
-import fr.univartois.butinfo.r304.pacman.model.PacGommes;
-import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
-
-
-
+import fr.univartois.butinfo.r304.pacman.model.state.EtatPacman;
+import fr.univartois.butinfo.r304.pacman.model.state.PacmanVulnerable; 
 
 public class Pacman extends AbstractAnimated {
-   
+
     private final IntegerProperty lives;
     private final IntegerProperty score;
     private EtatPacman etatActuel;
+    private long invincibleUntilMs = 0;
 
-
-    @Override
-    public void onCollisionWith(IAnimated other) {
-        collidedWith(other);
-    }
-
-
-   
-    public Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite, int initialLives) {
+    public Pacman(IGame game, double xPosition, double yPosition, Sprite sprite, int initialLives) {
         super(game, xPosition, yPosition, sprite);
         this.lives = new SimpleIntegerProperty(initialLives);
         this.score = new SimpleIntegerProperty(0);
+        
+        this.setEtat(new PacmanVulnerable());
     }
 
-
-    public IntegerProperty getLives() {
-        return lives;
-    }
-
-
-    public IntegerProperty getScore() {
-        return score;
-    }
-   
-    public void loseLife() {
-        if (lives.get() > 0) {
-            lives.set(lives.get() - 1);
-        }
-    }
-
-    public void collidedWith(IAnimated other) {
-
-        // 1) MÉGA-GOMME : +50 et fantômes vulnérables
-        if (other instanceof MegaPacGum mega) {
-            // Score
-            score.set(score.get() + 50);
-            // Logique côté jeu : enlever la gomme + rendre les fantômes vulnérables
-            game.megaPacGumEaten(mega);
-        }
-
-        // 2) PAC-GOMME NORMALE : +10
-        else if (other instanceof PacGommes) {
-            score.set(score.get() + 10);
-            game.pacGumEaten(other);
-        }
-
-        // 3) FANTOMES
-
-        else if (other instanceof Fantomes ghost) {
-
-            if (ghost.isVulnerable()) {
-                // Fantôme vulnérable : Pacman le mange
-                score.set(score.get() + 500);
-                game.removeAnimated(ghost);
-            } else if (!isInvincible()) {
-                // Fantôme normal : Pacman perd une vie
-                loseLife();
-                if (lives.get() > 0) {
-                    game.resetRound();
-                } else {
-                    game.playerIsDead();
-                }
+    @Override
+    public void onCollisionWith(IAnimated other) {
+        other.collideWithPacman(this);
+        
+        if (other instanceof Fantomes ghost) {
+            if (etatActuel != null) {
+                etatActuel.collisionAvecFantome(this, ghost);
             }
         }
-
     }
+    
+    public IntegerProperty getLives() { return lives; }
+    public IntegerProperty getScore() { return score; }
 
-
+    public void loseLife() {
+        if (lives.get() > 0) lives.set(lives.get() - 1);
+    }
 
     public void setEtat(EtatPacman nouvelEtat) {
         this.etatActuel = nouvelEtat;
@@ -96,24 +49,12 @@ public class Pacman extends AbstractAnimated {
     public EtatPacman getEtat() {
         return etatActuel;
     }
-
-
-
-
-    private boolean isOnSameTile(IAnimated other) {
-        // On récupère la cellule où se trouve Pacman
-        var pacmanCell = game.getCellAt(getX(), getY());
-
-        // Et la cellule où se trouve l'autre objet (ex: Pac-Gomme)
-        var otherCell = game.getCellAt(other.getX(), other.getY());
-
-        // On compare : même ligne ET même colonne → même case
-        return pacmanCell.getRow() == otherCell.getRow()
-            && pacmanCell.getColumn() == otherCell.getColumn();
-    }
-
-    private long invincibleUntilMs = 0;
-
+    
+    @Override
+    public void collideWithBonus(IBonus bonus) {}
+    @Override
+    public void collideWithFantomes(Fantomes ghost) {}
+    
     public boolean isInvincible() {
         return System.currentTimeMillis() < invincibleUntilMs;
     }
@@ -121,7 +62,4 @@ public class Pacman extends AbstractAnimated {
     public void setInvincibleForMillis(long durationMs) {
         invincibleUntilMs = System.currentTimeMillis() + durationMs;
     }
-
-
 }
-

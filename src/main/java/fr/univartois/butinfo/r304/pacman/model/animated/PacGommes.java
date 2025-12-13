@@ -1,8 +1,7 @@
-package fr.univartois.butinfo.r304.pacman.model;
+package fr.univartois.butinfo.r304.pacman.model.animated;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
-import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 /**
@@ -13,7 +12,7 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
  * @author Lebas Enzo
  */
 public class PacGommes extends AbstractAnimated {
-    public PacGommes (PacmanGame game, double xPosition, double yPosition, Sprite sprite){
+    public PacGommes (IGame game, double xPosition, double yPosition, Sprite sprite){
         super(game,xPosition,yPosition,sprite);
     }
     /**

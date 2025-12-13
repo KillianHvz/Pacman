@@ -1,11 +1,14 @@
 
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.PacmanInvulnerable;
 import fr.univartois.butinfo.r304.pacman.model.animated.PacmanVulnerable;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 /**
  * La classe {@link InvincibilityBonus} représente un bonus permettant
@@ -29,7 +32,7 @@ public class InvincibilityBonus extends AbstractBonus {
      * @param yPosition La position en y du bonus.
      * @param sprite Le sprite représentant le bonus.
      */
-    public InvincibilityBonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public InvincibilityBonus(IGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 
@@ -40,15 +43,18 @@ public class InvincibilityBonus extends AbstractBonus {
      * @param pacman Le Pac-Man qui reçoit le bonus.
      */
     @Override
-    public void applyTo(Pacman pacman) {
+    public void applyTo(IAnimated animated) {
         // Change l'état de Pac-Man pour le rendre invincible
-        pacman.setEtat(new PacmanInvulnerable());
-        
-        // Reprogramme un retour à l'état vulnérable après DURATION ms
-        javafx.animation.PauseTransition pause = 
-            new javafx.animation.PauseTransition(javafx.util.Duration.millis(DURATION));
-        pause.setOnFinished(e -> pacman.setEtat(new PacmanVulnerable()));
-        pause.play();
+        if (animated instanceof Pacman pacman) {
+            // Change l'état de Pac-Man pour le rendre invincible
+            pacman.setEtat(new PacmanInvulnerable());
+            
+            // Reprogramme un retour à l'état vulnérable
+            PauseTransition pause = new PauseTransition(Duration.millis(DURATION));
+            pause.setOnFinished(e -> pacman.setEtat(new PacmanVulnerable()));
+            pause.play();
+        }
+    
     }
 
     /**

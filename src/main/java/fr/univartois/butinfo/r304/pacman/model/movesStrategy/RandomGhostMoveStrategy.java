@@ -1,9 +1,11 @@
-package fr.univartois.butinfo.r304.pacman.model.animated;
+package fr.univartois.butinfo.r304.pacman.model.movesStrategy;
 
 import java.util.Random;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+
 /**
- * Default random movement strategy for ghosts (current behavior).
+ * Mouvement aléatoire des fantomes.
  */
 public class RandomGhostMoveStrategy implements GhostMoveStrategy {
     

@@ -1,13 +1,14 @@
 
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 /**
  * La classe {@link ScoreMultiplierBonus} représente un bonus permettant
- * de multiplier temporairement les points gagnés en mangeant des gommes.
+ * de multiplier (double) temporairement les points gagnés en mangeant des gommes.
  *
  * @author Léo Monsterleet
  * @version 0.1.0
@@ -32,7 +33,7 @@ public class ScoreMultiplierBonus extends AbstractBonus {
      * @param yPosition La position en y du bonus.
      * @param sprite Le sprite représentant le bonus.
      */
-    public ScoreMultiplierBonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public ScoreMultiplierBonus(IGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 
@@ -42,12 +43,10 @@ public class ScoreMultiplierBonus extends AbstractBonus {
      * @param pacman Le Pac-Man qui reçoit le bonus.
      */
     @Override
-    public void applyTo(Pacman pacman) {
-        // Applique le multiplicateur au score actuel
-        pacman.getScore().set((int) (pacman.getScore().get() * SCORE_MULTIPLIER));
-        
-        // Note: Pour une implémentation plus complète, on pourrait utiliser un système
-        // de flags pour multiplier les points futurs des gommes pendant DURATION ms
+    public void applyTo(IAnimated player) {
+        if (player instanceof Pacman pacman) {
+            pacman.getScore().set((int) (pacman.getScore().get() * SCORE_MULTIPLIER));
+        }
     }
 
     /**
