@@ -44,6 +44,7 @@ public final class PacmanGame {
     private IPacmanController controller;
     private ILabyrinthe mapGenerator;
     private LevelManager levelManager;
+    private GameElementFactory levelFactory;
 
     public PacmanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbGhosts, LevelManager levelManager) {
         this.width = gameWidth;
