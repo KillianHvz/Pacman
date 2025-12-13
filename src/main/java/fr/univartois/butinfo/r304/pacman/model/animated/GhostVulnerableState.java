@@ -6,40 +6,30 @@ import javafx.util.Duration;
 
 public class GhostVulnerableState extends AbstractGhostState {
 
-    private static final long VULNERABLE_DURATION = 9000;
-    
+    // On reste bleu fixe pendant 7 secondes
+    private static final long VULNERABLE_DURATION = 7000; 
 
     @Override
     public void onEnter(Fantomes ghost) {
-        // Devient vulnérable
         ghost.setVulnerable(true);
-        
-        // Sprite bleu + vitesse réduite
-        Sprite sprite = ghost.game.getSpriteStore().getSprite("ghosts/afraid/1");
-        ghost.setSprite(sprite);
-
-        // Même logique que pour Pacman : réduire la taille
-        int cellSize = ghost.game.getSpriteStore().getSpriteSize();
-        sprite.setWidth((int) (cellSize * 0.6));
-        sprite.setHeight((int) (cellSize * 0.6));
         ghost.setBaseSpeed(55.0);
         ghost.setMoveStrategy(new FleeingGhostMoveStrategy());
-        // Timer de 7 secondes
+
+        // Changement de Sprite (Bleu / Afraid)
+        Sprite sprite = ghost.getGame().getSpriteStore().getSprite("ghosts/afraid/1");
+        ghost.setSprite(sprite);
+
+        // Réduction de la taille
+        int cellSize = ghost.getGame().getSpriteStore().getSpriteSize();
+        sprite.setWidth((int) (cellSize * 0.6));
+        sprite.setHeight((int) (cellSize * 0.6));
+
+        //Timer de transition
         PauseTransition timer = new PauseTransition(Duration.millis(VULNERABLE_DURATION));
         timer.setOnFinished(e -> {
-            // Si le fantôme est encore en jeu
+            // Si le fantôme n'a pas été mangé entre temps
             if (!ghost.isDestroyed()) {
-
-                // Il redevient invulnérable
-                ghost.setVulnerable(false);
-
-                // On remet son sprite normal selon sa couleur
-                String colorName = ghost.getSpriteColorName();
-                ghost.setSprite(
-                        ghost.game.getSpriteStore().getSprite("ghosts/" + colorName + "/1")
-                );
-                ghost.setBaseSpeed(50.0);
-                ghost.setMoveStrategy(new RandomGhostMoveStrategy());
+                ghost.setState(new GhostBecomingInvulnerable());
             }
         });
         timer.play();
@@ -47,22 +37,22 @@ public class GhostVulnerableState extends AbstractGhostState {
 
     @Override
     public void onCollideWithPacman(Fantomes ghost, Pacman pacman) {
-        // Pacman mange le fantôme vulnérable -> +50 points
-        pacman.getScore().set(pacman.getScore().get() + 50);
+        //Score
+        pacman.getScore().set(pacman.getScore().get() + 200);
 
-        // Le fantôme disparaît
+        //Le fantôme est mangé
         ghost.setDestroyed(true);
-        // désactive les collisions
-     // Timer avant réapparition
+        ghost.getGame().removeAnimated(ghost); 
+
+        // Timer avant réapparition (Respawn)
         PauseTransition respawnTimer = new PauseTransition(Duration.seconds(3));
         respawnTimer.setOnFinished(e -> {
-            ghost.respawn();// Retour au spawn + état normal
-            ghost.game.addAnimated(ghost);  // Réintégration dans le jeu
+            ghost.respawn(); 
+            // On le rajoute dans le jeu
+            ghost.getGame().addAnimated(ghost);
+            // On le force en état normal
+            ghost.setState(new GhostInvulnerableState());
         });
         respawnTimer.play();
-    }
-
-    @Override
-    public void onLeave(Fantomes ghost) {
     }
 }
