@@ -3,7 +3,7 @@ import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.model.map.Wall;
 
@@ -21,7 +21,7 @@ public class Fantomes extends AbstractAnimated {
     private GhostMoveStrategy moveStrategy = new RandomGhostMoveStrategy();
 	private boolean vulnerable = false;
 	
-	public Fantomes(PacmanGame game, double xPosition, double yPosition, Sprite sprite, Couleurs couleur) {
+	public Fantomes(IGame game, double xPosition, double yPosition, Sprite sprite, Couleurs couleur) {
 		super(game, xPosition, yPosition, sprite);
 		this.couleur = couleur;
 	    this.spawnX = xPosition;

@@ -13,7 +13,7 @@ import fr.univartois.butinfo.r304.pacman.view.Sprite;
  * @author Lebas Enzo
  */
 public class PacGommes extends AbstractAnimated {
-    public PacGommes (PacmanGame game, double xPosition, double yPosition, Sprite sprite){
+    public PacGommes (IGame game, double xPosition, double yPosition, Sprite sprite){
         super(game,xPosition,yPosition,sprite);
     }
     /**

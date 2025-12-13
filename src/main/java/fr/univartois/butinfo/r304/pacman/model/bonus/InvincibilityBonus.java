@@ -1,7 +1,7 @@
 
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.animated.PacmanInvulnerable;
 import fr.univartois.butinfo.r304.pacman.model.animated.PacmanVulnerable;
@@ -29,7 +29,7 @@ public class InvincibilityBonus extends AbstractBonus {
      * @param yPosition La position en y du bonus.
      * @param sprite Le sprite représentant le bonus.
      */
-    public InvincibilityBonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public InvincibilityBonus(IGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 

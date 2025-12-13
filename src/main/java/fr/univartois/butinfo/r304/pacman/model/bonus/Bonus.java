@@ -1,12 +1,12 @@
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
 public class Bonus extends AbstractBonus {
 
-    public Bonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public Bonus(IGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 

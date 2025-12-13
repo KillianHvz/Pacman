@@ -3,7 +3,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 import fr.univartois.butinfo.r304.pacman.model.map.MegaPacGum;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacGommes;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
@@ -16,7 +16,7 @@ public class Pacman extends AbstractAnimated {
     private EtatPacman etatActuel;
     private long invincibleUntilMs = 0;
 
-    public Pacman(PacmanGame game, double xPosition, double yPosition, Sprite sprite, int initialLives) {
+    public Pacman(IGame game, double xPosition, double yPosition, Sprite sprite, int initialLives) {
         super(game, xPosition, yPosition, sprite);
         this.lives = new SimpleIntegerProperty(initialLives);
         this.score = new SimpleIntegerProperty(0);

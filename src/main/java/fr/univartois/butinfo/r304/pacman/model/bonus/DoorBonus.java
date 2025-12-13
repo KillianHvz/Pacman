@@ -1,7 +1,7 @@
 
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
+import fr.univartois.butinfo.r304.pacman.model.IGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
@@ -30,7 +30,7 @@ public class DoorBonus extends AbstractBonus {
      * @param yPosition La position en y du bonus.
      * @param sprite Le sprite représentant le bonus.
      */
-    public DoorBonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public DoorBonus(IGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 
