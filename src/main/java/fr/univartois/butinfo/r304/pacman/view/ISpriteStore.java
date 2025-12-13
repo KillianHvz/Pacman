@@ -1,7 +1,6 @@
 package fr.univartois.butinfo.r304.pacman.view;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 /**
  * L'interface ISpriteStore définit un contrat pour charger les images.
@@ -31,7 +30,6 @@ public interface ISpriteStore {
         return DEFAULT_SPRITE_SIZE;
     }
 
-    /* --- AJOUT IMPORTANT : Déclaration des méthodes pour les Bonus --- */
     
     Sprite getCherrySprite();
     Sprite getAppleSprite();
