@@ -3,9 +3,9 @@
 *.jar
 
 # Fichiers de Gradle.
+!gradle-wrapper.jar
 build
 .gradle
-!gradle-wrapper.jar
 
 # Fichiers d'Eclipse.
 bin
@@ -21,3 +21,5 @@ bin
 
 # Divers.
 .DS_Store
+/.gradle/
+/build/

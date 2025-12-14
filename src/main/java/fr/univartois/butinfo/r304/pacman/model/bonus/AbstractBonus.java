@@ -1,88 +1,48 @@
-
-
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
-import fr.univartois.butinfo.r304.pacman.model.IAnimated;
-import fr.univartois.butinfo.r304.pacman.model.PacGommes;
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
 import fr.univartois.butinfo.r304.pacman.model.animated.Fantomes;
+import fr.univartois.butinfo.r304.pacman.model.animated.PacGommes;
 import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 
-/**
- * La classe abstraite {@link AbstractBonus} fournit une implémentation de base pour tous
- * les bonus du jeu.
- * Un bonus est un objet animé qui peut être collecté par Pac-Man et qui lui applique
- * un effet temporaire ou permanent.
- *
- * @author Léo Monsterleet
- * @version 0.1.0
- */
 public abstract class AbstractBonus extends AbstractAnimated implements IBonus {
 
-    /**
-     * Crée un nouveau bonus.
-     *
-     * @param game La jeu dans lequel le bonus évolue.
-     * @param xPosition La position en x du bonus.
-     * @param yPosition La position en y du bonus.
-     * @param sprite Le sprite représentant le bonus.
-     */
-    public AbstractBonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public AbstractBonus(IGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 
-    /**
-     * Lorsqu'un objet entre en collision avec ce bonus.
-     *
-     * @param other L'objet qui entre en collision avec ce bonus.
-     */
     @Override
     public void onCollisionWith(IAnimated other) {
         other.collideWithBonus(this);
     }
 
     /**
-     * Lorsque Pac-Man entre en collision avec ce bonus.
-     *
-     * @param pacman Le Pac-Man qui entre en collision avec ce bonus.
+     * C'est cette méthode qui est appelée par Pacman.onCollisionWith(this).
      */
-    public void collideWithPacMan(Pacman pacman) {
+    @Override
+    public void collideWithPacman(Pacman pacman) {
         if (!isDestroyed()) {
-            setDestroyed(true);
+            // 1. Appliquer l'effet au joueur
             applyTo(pacman);
-            game.bonusEaten(this);
+            
+            // 2. Retirer le bonus du jeu (IMPORTANT)
+            game.bonusEaten(this); // Cette méthode dans PacmanGame appelle removeAnimated
+            
+            // 3. Marquer comme détruit pour éviter les collisions multiples
+            setDestroyed(true);
         }
     }
 
-    /**
-     * Lorsqu'un fantôme entre en collision avec ce bonus.
-     *
-     * @param fantome Le fantôme qui entre en collision avec ce bonus.
-     */
     @Override
-    public void collideWithFantomes(Fantomes fantome) {
-        // Pas d'effet sur les fantômes
-    }
+    public void collideWithFantomes(Fantomes fantome) {}
 
-    /**
-     * Lorsqu'une pac-gomme entre en collision avec ce bonus.
-     *
-     * @param pacgomme La pac-gomme qui entre en collision avec ce bonus.
-     */
     @Override
-    public void collideWithPacGommes(PacGommes pacgomme) {
-        // Pas d'effet avec les pac-gommes
-    }
+    public void collideWithPacGommes(PacGommes pacgomme) {}
 
-    /**
-     * Lorsqu'un bonus entre en collision avec ce bonus.
-     *
-     * @param bonus Le bonus qui entre en collision avec ce bonus.
-     */
     @Override
-    public void collideWithBonus(Object bonus) {
-        // Pas d'effet entre bonus
-    }
+    public void collideWithBonus(Object bonus) {}
 }

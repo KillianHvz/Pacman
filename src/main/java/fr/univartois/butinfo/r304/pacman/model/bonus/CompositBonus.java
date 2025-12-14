@@ -1,8 +1,9 @@
 
 package fr.univartois.butinfo.r304.pacman.model.bonus;
 
-import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
-import fr.univartois.butinfo.r304.pacman.model.animated.Pacman;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IBonus;
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +41,7 @@ public class CompositBonus extends AbstractBonus {
      * @param yPosition La position en y du bonus.
      * @param sprite Le sprite représentant le bonus.
      */
-    public CompositBonus(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public CompositBonus(IGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 
@@ -65,10 +66,10 @@ public class CompositBonus extends AbstractBonus {
      * @param pacman Le Pac-Man qui reçoit les bonus.
      */
     @Override
-    public void applyTo(Pacman pacman) {
+    public void applyTo(IAnimated animated) {
         // Applique chaque bonus contenu
         for (IBonus bonus : bonuses) {
-            bonus.applyTo(pacman);
+            bonus.applyTo(animated);
         }
     }
 

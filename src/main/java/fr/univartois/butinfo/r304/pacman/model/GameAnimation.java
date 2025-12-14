@@ -18,6 +18,7 @@ package fr.univartois.butinfo.r304.pacman.model;
 
 import java.util.List;
 
+import fr.univartois.butinfo.r304.pacman.model.interfaces.IAnimated;
 import javafx.animation.AnimationTimer;
 
 /**
