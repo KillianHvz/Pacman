@@ -362,9 +362,9 @@ GhostVulnerableState ..> FleeingGhostMoveStrategy : uses
 | Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ---------------------------------------------------- | ---------------------- | ---------- | --------------------------------------------- |
 | Définition d'un seul `SpriteStore`                   |         Singleton               |          |  Killian                                               |
-| Définition d'une seule instance quand c'est possible |                        |            |                                               |
-| Ajout des bonus (préciser lesquels)                  |                        |            |                                               |
-| Ajout des bonus multiples                            |                        |            |                                               |
+| Définition d'une seule instance quand c'est possible |                        |     x       |        Léo                                       |
+| Ajout des bonus (préciser lesquels)                  |                        |     x       |        Léo                                       |
+| Ajout des bonus multiples                            |                        |    x        |         Léo                                      |
 | Gestion des différents niveaux                       |          Fabrique abstraite              |      x      |        Yeleen, Enzo                                       |
 
 
@@ -375,4 +375,4 @@ GhostVulnerableState ..> FleeingGhostMoveStrategy : uses
 | Correction des avertissements              |                        |            |                                               |
 | Correction des défauts sur *SonarQube*     |                        |            |                                               |
 | Rangement des classes en paquetages        |                        |      x      |    Enzo                                           |
-| Modularisation du projet                   |                        |            |                                               |
+| Modularisation du projet                   |                        |      x      |    Léo                                           |
