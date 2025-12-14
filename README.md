@@ -30,295 +30,285 @@ Léo Monsterleet
 ```plantuml
 hide empty members
 
-' --------------------------------------- '
-' Gestion des images du jeu (les sprites) '
-' --------------------------------------- '
+@startuml
 
-abstract class Sprite {
-    - imageProperty : ObjectBinding<Image>
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
 
-    # Sprite(imageProperty : ObjectBinding<Image>)
+' -------------------------- '
+' Entry Points & Main        '
+' -------------------------- '
+
+class Launcher {
+    + {static} main(args : String[])
+}
+
+class PacmanApplication extends Application {
+    - {static} GAME_WIDTH : int
+    - {static} GAME_HEIGHT : int
+    - {static} NB_GHOSTS : int
+    + start(stage : Stage)
+    + {static} main(args : String[])
+}
+
+class Application {
+    'Classe JavaFX standard
+}
+
+' -------------------------- '
+' Core & Game Loop           '
+' -------------------------- '
+
+interface IGame {
+    + getSpriteStore() : ISpriteStore
     + getWidth() : int
     + getHeight() : int
-    + imageProperty() : ObjectBinding<Image>
-    + {abstract} destroy() : void
+    + getCellAt(x : int, y : int) : Cell
+    + getGameMap() : GameMap
+    + getPlayer() : Pacman
+    + getAnimatedObjects() : List<IAnimated>
+    + addAnimated(animated : IAnimated)
+    + removeAnimated(animated : IAnimated)
+    + pacGumEaten(gum : IAnimated)
+    + megaPacGumEaten(gum : IAnimated)
+    + bonusEaten(bonus : Object)
+    + playerIsDead()
+    + resetRound()
 }
 
-class StaticSprite extends Sprite {
-    - StaticSprite(imageProperty : ObjectBinding<Image>)
-    + {static} newInstance(image : Image) : Sprite
-    + destroy() : void
+class PacmanGame implements IGame {
+    - levelProperty : IntegerProperty
+    - width : int
+    - height : int
+    - nbGhosts : int
+    - nbGums : int
+    - movingObjects : List<IAnimated>
+    - animatedObjects : List<IAnimated>
+    + PacmanGame(...)
+    + start()
+    + prepare()
+    + moveUp()
+    + moveDown()
+    + moveLeft()
+    + moveRight()
+    - createMap() : GameMap
+    - createAnimated()
+    - spawnAnimated(animated : IAnimated)
+    - gameOver(message : String)
 }
 
-class AnimatedSprite extends Sprite {
-    - timeline : Timeline
-
-    - AnimatedSprite(imageProperty : ObjectBinding<Image>, timeline : Timeline)
-    + {static} newInstance(images : ObservableList<Image>, frameRate : int) : Sprite
-    + destroy() : void
+class GameAnimation {
+    - movingObjects : List<IAnimated>
+    - animatedObjects : List<IAnimated>
+    - previousTimestamp : long
+    + start()
+    + handle(now : long)
+    - updateObjects(delta : long)
+    - checkCollisions()
 }
+
+interface IPacmanController {
+    + setGame(game : PacmanGame)
+    + prepare(map : GameMap)
+    + addAnimated(movable : IAnimated)
+    + gameOver(message : String)
+    + bindLife(lives : IntegerProperty)
+    + bindScore(score : IntegerProperty)
+    + reset()
+}
+
+class PacmanController implements IPacmanController {
+    - stage : Stage
+    - game : IGame
+    + setStage(stage : Stage)
+    ' ... méthodes FXML ...
+}
+
+' -------------------------- '
+' View & Sprites (Singleton) '
+' -------------------------- '
 
 interface ISpriteStore {
-    + {static} DEFAULT_SPRITE_SIZE : int
-    + {static} DEFAULT_FRAME_RATE : int
-
-    + {abstract} getSprite(identifier : String) : Sprite
-    + getSprite(identifiers : String[]) : Sprite
-    + getSprite(frameRate : int, identifiers : String[]) : Sprite
-    + getSprite(identifiers : List<String>) : Sprite
-    + {abstract} getSprite(frameRate : int, identifiers : List<String>) : Sprite
+    + getSprite(identifier : String) : Sprite
     + getSpriteSize() : int
+    + getCherrySprite() : Sprite
+    + getAppleSprite() : Sprite
+    ' ... autres accesseurs de bonus
 }
 
 class SpriteStore implements ISpriteStore {
+    - {static} INSTANCE : SpriteStore
     - spriteCache : Map<String, Sprite>
-
+    - spriteSize : int
+    - SpriteStore()
+    + {static} getInstance() : SpriteStore
     + getSprite(identifier : String) : Sprite
     + getSprite(frameRate : int, identifiers : List<String>) : Sprite
     - loadImage(name : String) : Image
 }
 
-ISpriteStore --> Sprite : << crée >>
+abstract class Sprite {
+    - imageProperty : ObjectBinding<Image>
+    + getWidth() : int
+    + getHeight() : int
+    + setWidth(width : int)
+    + setHeight(height : int)
+    + destroy()
+}
+
+class AnimatedSprite extends Sprite {
+    - timeline : Timeline
+    + {static} newInstance(...) : Sprite
+}
+
+class StaticSprite extends Sprite {
+    + {static} newInstance(image : Image) : Sprite
+    + destroy()
+}
 
 ' -------------------------- '
-' Gestion de la carte du jeu '
+' Level Management           '
+' -------------------------- '
+
+class LevelManager {
+    - level : int
+    + LevelManager(spriteStore : ISpriteStore)
+    + getFactoryLevel(level : int) : GameElementFactory
+    + nextLevel() : GameElementFactory
+    + getLevel() : int
+}
+
+interface GameElementFactory {
+    + createLabyrinthGenerator() : ILabyrinthe
+    + createGhostMoveStrategy() : GhostMoveStrategy
+    + createBonusStrategy() : IBonus
+    + getInitialGhostSpeed() : int
+}
+
+class EasyLevelFactory implements GameElementFactory
+class MediumLevelFactory implements GameElementFactory
+class HardLevelFactory implements GameElementFactory
+
+' -------------------------- '
+' Map Generation             '
 ' -------------------------- '
 
 class GameMap {
     - height : int
     - width : int
-    - cells : Cell[][]
-
-    + GameMap(height : int, width : int)
-    - init() : void
-    + getHeight() : int
-    + getWidth() : int
-    + isOnMap(row : int, column : int) : boolean
-    + getAt(row : int, column : int) : Cell
-    + setAt(row : int, column : int, cell : Cell) : void
+    + getAt(row : int, col : int) : Cell
     + getEmptyCells() : List<Cell>
 }
 
+interface ILabyrinthe {
+    + generateMap(height : int, width : int) : GameMap
+}
+
+class SimpleBorderMapGenerator implements ILabyrinthe
+class ClassicMapGenerator implements ILabyrinthe
+class MapGenerator implements ILabyrinthe
+
 class Cell {
     - row : int
-    - column : int
-    - spriteProperty : ObjectProperty<Sprite>
-    - wallProperty : ObjectProperty<Wall>
-    - imageProperty : ObjectProperty<Image>
-
-    # Cell(row : int, column : int)
-    + Cell(sprite : Sprite)
-    + Cell(wall : Wall)
-    + getRow() : int
-    + getColumn() : int
-    + getWidth() : int
-    + getHeight() : int
-    + isEmpty() : boolean
-    + getSprite() : Sprite
-    + spriteProperty() : ObjectProperty<Sprite>
-    + getWall() : Wall
-    + wallProperty() : ObjectProperty<Wall>
-    + imageProperty() : ObjectProperty<Image>
-    + replaceBy(cell : Cell) : void
+    - col : int
 }
 
 class Wall {
     - sprite : Sprite
-
-    + Wall(sprite : Sprite)
-    + getSprite() : Sprite
 }
 
-GameMap *-- "*" Cell
-
-Cell o-- "1" Wall
-Cell o-- "1" Sprite
-
-Wall o-- "1" Sprite
-
-' -------------------- '
-' Gestion de la partie '
-' -------------------- '
-
-class PacmanGame {
-    + {static} RANDOM : Random
-    + {static} DEFAULT_SPEED : int
-    - width : int
-    - height : int
-    - spriteStore : ISpriteStore
-    - gameMap : GameMap
-    - player : IAnimated
-    - nbGhosts : int
-    - nbGums : int
-    - movingObjects : List<IAnimated>
-    - animatedObjects : List<IAnimated>
-    - animation : AnimationTimer
-    - controller : IPacmanController
-
-    + PacmanGame(gameWidth : int, gameHeight : int, spriteStore : ISpriteStore, nbGhosts : int)
-    + setController(controller : IPacmanController) : void
-    + getSpriteStore() : ISpriteStore
-    + getWidth() : int
-    + getHeight() : int
-    + prepare() : void
-    + start() : void
-    - createMap() : GameMap
-    - createAnimated() : void
-    - initStatistics() : void
-    - spawnAnimated(animated : IAnimated): void
-    + moveUp() : void
-    + moveRight() : void
-    + moveDown() : void
-    + moveLeft() : void
-    + stopMoving() : void
-    - getCellOf(animated : IAnimated) : Cell
-    + getCellAt(x : int, y : int) : Cell
-    + addMoving(object : IAnimated) : void
-    + addAnimated(object : IAnimated) : void
-    + removeAnimated(object : IAnimated) : void
-    - clearAnimated() : void
-    + pacGumEaten(gum : IAnimated) : void
-    + playerIsDead() : void
-    - gameOver(message : String) : void
-}
+' -------------------------- '
+' Entities & Actors          '
+' -------------------------- '
 
 interface IAnimated {
-    + {abstract} getWidth() : int
-    + {abstract} getHeight() : int
-    + {abstract} setX(xPosition : double) : void
-    + {abstract} getX() : int
-    + {abstract} xProperty() : DoubleProperty
-    + {abstract} setY(yPosition : double) : void
-    + {abstract} getY() : int
-    + {abstract} yProperty() : DoubleProperty
-    + {abstract} setHorizontalSpeed(speed : double) : void
-    + {abstract} getHorizontalSpeed() : double
-    + {abstract} setVerticalSpeed(speed : double) : void
-    + {abstract} getVerticalSpeed() : double
-    + {abstract} setSprite(sprite : Sprite) : void
-    + {abstract} getSprite() : Sprite
-    + {abstract} spriteProperty() : ObjectProperty<Sprite>
-    + {abstract} imageProperty() : ObjectProperty<Image>
-    + {abstract} setDestroyed(destroyed : boolean) : void
-    + {abstract} isDestroyed() : boolean
-    + {abstract} destroyedProperty() : BooleanProperty
-    + {abstract} onCreation() : void
-    + {abstract} onSpawn() : void
-    + {abstract} onStep(timeDelta : long) : boolean
-    + {abstract} isCollidingWith(other : IAnimated) : boolean
-    + {abstract} onCollisionWith(other : IAnimated) : void
-    + {abstract} onDespawn() : void
-    + {abstract} onDestruction() : void
-    + {abstract} self() : IAnimated
-}
-
-interface IPacmanController {
-    + {abstract} setGame(game : PacmanGame) : void
-    + {abstract} prepare(map : GameMap) : void
-    + {abstract} bindScore(scoreProperty : IntegerExpression) : void
-    + {abstract} bindLife(lifeProperty : IntegerExpression) : void
-    + {abstract} addAnimated(movable : IAnimated) : void
-    + {abstract} gameOver(endMessage : String) : void
-    + {abstract} reset() : void
-}
-
-class GameAnimation {
-    - previousTimestamp : long
-    - movingObjects : List<IAnimated>
-    - animatedObjects : List<IAnimated>
-
-    + GameAnimation(movingObjects : List<IAnimated>, animatedObjects : List<IAnimated>)
-    + start(): void
-    + handle(now : long) : void
-    - updateObjects(delta : long) : void
-    - checkCollisions() : void
-}
-
-PacmanGame o-- "1" ISpriteStore
-PacmanGame o-- "1" GameMap
-PacmanGame o-- "*" IAnimated
-PacmanGame o-- "1" GameAnimation
-PacmanGame o-- "1" IPacmanController
-
-GameAnimation o-- "*" IAnimated
-
-' --------------------------------- '
-' Gestion de base des objets animés '
-' --------------------------------- '
-
-abstract class AbstractAnimated implements IAnimated {
-    - {static} MARGIN : int
-    # game : PacmanGame
-    # xPosition : DoubleProperty
-    # yPosition : DoubleProperty
-    # horizontalSpeed : double
-    # verticalSpeed : double
-    # destroyed : BooleanProperty
-    # sprite : ObjectProperty<Sprite>
-    # image : ObjectProperty<Image>
-
-    # AbstractAnimated(game : PacmanGame, xPosition : double, yPosition : double, sprite : Sprite)
-    + getWidth() : int
-    + getHeight() : int
-    + setX(xPosition : double) : void
     + getX() : int
-    + xProperty() : DoubleProperty
-    + setY(yPosition : double) : void
     + getY() : int
-    + yProperty() : DoubleProperty
-    + setHorizontalSpeed(speed : double) : void
-    + getHorizontalSpeed() : double
-    + setVerticalSpeed(speed : double) : void
-    + getVerticalSpeed() : double
-    + setSprite(sprite : Sprite) : void
-    + getSprite() : Sprite
-    + spriteProperty() : ObjectProperty<Sprite>
-    + imageProperty() : ObjectProperty<Image>
-    + setDestroyed(destroyed : boolean) : void
-    + isDestroyed() : boolean
-    + destroyedProperty() : BooleanProperty
-    + onCreation() : void
-    + onSpawn() : void
-    + onStep(delta : long) : boolean
-    - isOnWall(x : int, y : int) : boolean
-    + isCollidingWith(other : IAnimated) : boolean
-    + onDespawn() : void
-    + onDestruction() : void
-    + self() : IAnimated
-    + hashCode() : int
-    + equals(obj : Object) : boolean
+    + onStep(delta : long)
+    + onCollisionWith(other : IAnimated)
 }
 
-AbstractAnimated o-- "1" PacmanGame
-AbstractAnimated o-- "1" Sprite
+abstract class AbstractAnimated implements IAnimated
 
-' ----------------- '
-' Contrôleur JavaFX '
-' ----------------- '
-
-class PacmanController implements IPacmanController {
-    - game : PacmanGame
-    - stage : Stage
-    - backgroundPane : GridPane
-    - animatedPane : Pane
-    - message : Label
-    - score : Label
-    - life : Label
-    - started : boolean
-
-    + setGame(game : PacmanGame) : void
-    + setStage(stage : Stage) : void
-    - addKeyListeners() : void
-    + prepare(map : GameMap) : void
-    - createBackground(map : GameMap) : void
-    + bindScore(scoreProperty : IntegerExpression) : void
-    + bindLife(lifeProperty : IntegerExpression) : void
-    + addAnimated(animated : IAnimated) : void
-    + gameOver(endMessage : String) : void
-    + reset() : void
+class Pacman extends AbstractAnimated {
+    - etat : EtatPacman
+    - lives : IntegerProperty
+    - score : IntegerProperty
+    + setEtat(etat : EtatPacman)
+    + loseLife()
 }
 
-PacmanController o-- "1" PacmanGame
+class Fantomes extends AbstractAnimated {
+    - moveStrategy : GhostMoveStrategy
+    - state : GhostState
+    - vulnerable : boolean
+    + setMoveStrategy(strategy : GhostMoveStrategy)
+    + setState(state : GhostState)
+    + setVulnerable(vulnerable : boolean)
+    + respawn()
+}
+
+' -------------------------- '
+' States & Strategies        '
+' -------------------------- '
+
+interface EtatPacman
+class PacmanVulnerable implements EtatPacman
+class PacmanInvulnerable implements EtatPacman
+
+interface GhostState
+abstract class AbstractGhostState implements GhostState
+class GhostInvulnerableState extends AbstractGhostState
+class GhostBecomingInvulnerable extends AbstractGhostState
+class GhostVulnerableState extends AbstractGhostState
+
+interface GhostMoveStrategy
+class RandomGhostMoveStrategy implements GhostMoveStrategy
+class ChasingGhostMoveStrategy implements GhostMoveStrategy
+class FleeingGhostMoveStrategy implements GhostMoveStrategy
+
+' -------------------------- '
+' Relations                  '
+' -------------------------- '
+
+' Application Bootstrapping
+Launcher ..> PacmanApplication : calls
+PacmanApplication ..> PacmanGame : creates
+PacmanApplication ..> PacmanController : configures
+PacmanApplication ..> LevelManager : creates
+PacmanApplication ..> SpriteStore : uses singleton
+
+' MVC Wiring
+PacmanController o-- "1" IGame : controls
+PacmanGame o-- "1" IPacmanController : notifies
+
+' Core Structure
+PacmanGame *-- "1" GameMap
+PacmanGame *-- "1" GameAnimation
+PacmanGame *-- "1" Pacman
+PacmanGame *-- "*" Fantomes
+PacmanGame o-- "1" LevelManager
+PacmanGame o-- "1" ISpriteStore
+
+' Factories & Levels
+LevelManager ..> GameElementFactory : factory method
+PacmanGame ..> GameElementFactory : uses
+EasyLevelFactory ..> SimpleBorderMapGenerator : creates
+
+' Sprites Structure
+SpriteStore ..> StaticSprite : creates
+SpriteStore ..> AnimatedSprite : creates
+SpriteStore ..|> ISpriteStore
+Wall o-- Sprite
+
+' State Pattern Relationships
+Pacman o-- "1" EtatPacman
+Fantomes o-- "1" GhostState
+Fantomes o-- "1" GhostMoveStrategy
+GhostVulnerableState ..> FleeingGhostMoveStrategy : uses
+
+@enduml
 ```
 
 ## Tâches réalisées
