@@ -134,7 +134,13 @@ interface ISpriteStore {
     + getSpriteSize() : int
     + getCherrySprite() : Sprite
     + getAppleSprite() : Sprite
-    ' ... autres accesseurs de bonus
+    + getMelonSprite() : Sprite
+    + getBellSprite() : Sprite
+    + getKeySprite() : Sprite
+    + getGalaxianSprite() : Sprite
+    + getOrangeSprite() : Sprite
+    + getStrawberrySprite() : Sprite
+
 }
 
 class SpriteStore implements ISpriteStore {
@@ -342,24 +348,24 @@ GhostVulnerableState ..> FleeingGhostMoveStrategy : uses
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Pac-Man vulnérable                         |                        |            |                                               |
-| Pac-Man invulnérable                       |                        |            |                                               |
-| Fantômes vulnérables                       |                        |            |                                               |
-| Fantômes fuyants                           |                        |            |                                               |
-| Fantômes presque invulnérables             |                        |            |                                               |
-| Fantômes invulnérables                     |                        |            |                                               |
-| Réutilisation des fantômes existants       |                        |            |                                               |
-| Ajout des méga-gommes                      |                        |            |                                               |
+| Pac-Man vulnérable                         |          State              |      x      |              Léo                                 |
+| Pac-Man invulnérable                       |            State            |      x      |              Léo                                 |
+| Fantômes vulnérables                       |            State            |      x      |              Killian                                 |
+| Fantômes fuyants                           |            State            |      x      |               Enzo                                 |
+| Fantômes presque invulnérables             |             State            |     x       |              Enzo                                  |
+| Fantômes invulnérables                     |             State            |     x       |              Enzo                                  |
+| Réutilisation des fantômes existants       |                        |       x     |                                               |
+| Ajout des méga-gommes                      |                        |       x     |                       Yeleen                        |
 
 ### Jalon n°4 - TP n°6
 
 | Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
 | ---------------------------------------------------- | ---------------------- | ---------- | --------------------------------------------- |
-| Définition d'un seul `SpriteStore`                   |                        |            |                                               |
+| Définition d'un seul `SpriteStore`                   |         Singleton               |          |  Killian                                               |
 | Définition d'une seule instance quand c'est possible |                        |            |                                               |
 | Ajout des bonus (préciser lesquels)                  |                        |            |                                               |
 | Ajout des bonus multiples                            |                        |            |                                               |
-| Gestion des différents niveaux                       |                        |            |                                               |
+| Gestion des différents niveaux                       |          Fabrique abstraite              |      x      |        Yeleen, Enzo                                       |
 
 
 ### Jalon n°5 - TP n°7
@@ -368,5 +374,5 @@ GhostVulnerableState ..> FleeingGhostMoveStrategy : uses
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
 | Correction des avertissements              |                        |            |                                               |
 | Correction des défauts sur *SonarQube*     |                        |            |                                               |
-| Rangement des classes en paquetages        |                        |            |                                               |
+| Rangement des classes en paquetages        |                        |      x      |    Enzo                                           |
 | Modularisation du projet                   |                        |            |                                               |
