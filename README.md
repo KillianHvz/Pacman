@@ -68,11 +68,22 @@ interface ISpriteStore {
     + getSprite(identifiers : List<String>) : Sprite
     + {abstract} getSprite(frameRate : int, identifiers : List<String>) : Sprite
     + getSpriteSize() : int
+    + getCherrySprite() : Sprite
+    + getAppleSprite() : Sprite
+    + getMelonSprite() : Sprite
+    + getBellSprite() : Sprite
+    + getKeySprite() : Sprite
+    + getGalaxianSprite() : Sprite
+    + getOrangeSprite() : Sprite
+    + getStrawberrySprite() : Sprite
+
 }
 
 class SpriteStore implements ISpriteStore {
     - spriteCache : Map<String, Sprite>
+    - spriteSize : int
 
+    - SpriteStore()
     + getSprite(identifier : String) : Sprite
     + getSprite(frameRate : int, identifiers : List<String>) : Sprite
     - loadImage(name : String) : Image
@@ -378,5 +389,5 @@ PacmanController o-- "1" PacmanGame
 | ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
 | Correction des avertissements              |                        |            |                                               |
 | Correction des défauts sur *SonarQube*     |                        |            |                                               |
-| Rangement des classes en paquetages        |                        |            |                                               |
+| Rangement des classes en paquetages        |                        |      x      |    Enzo                                           |
 | Modularisation du projet                   |                        |            |                                               |
